@@ -36,7 +36,9 @@
 \renewcommand{\theHtheorem}{\arabic{partno}.\arabic{section}.\arabic{theorem}}
 \begin{document}
 
-\maketitle\thispagestyle{empty}
+\makeatletter\def\ps@projectlink{\let\@mkboth\@gobbletwo\def\@oddhead{}\def\@evenhead{}%
+  \def\@oddfoot{\hfil{\small Project page, with the current versions: \url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/}}\hfil}\let\@evenfoot\@oddfoot}\makeatother
+\maketitle\thispagestyle{projectlink}
 \vspace{-14mm}
 
 
