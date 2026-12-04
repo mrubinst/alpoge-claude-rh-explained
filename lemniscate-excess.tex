@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=1in]{geometry}
+\newcommand{\slf}{\operatorname{sl}}
+\newcommand{\val}{v_p}
+\newcommand{\Z}{\mathbf Z}
+\title{The lemniscatic sine coefficients at inert primes}
+\author{}\date{}
+\begin{document}
+\maketitle
+Let $A_n=\slf^{(n)}(0)$, where $\slf$ is inverse at zero to
+$\int_0^x(1-t^4)^{-1/2}\,dt$. These are the integers $k_j=A_{4j+1}$
+in Hurwitz's \emph{\"Uber die Entwicklungskoeffizienten der lemniskatischen
+Funktionen}, Math. Ann. \textbf{51} (1899), 196--226, \S3, (10)--(14).
+Carlitz uses $\beta_{4j+1}$ for the same derivatives in \emph{Some
+arithmetic properties of the lemniscate coefficients}, Math. Nachr.
+\textbf{22} (1960), 237--249, (1.1)--(1.2).
+Fix a prime $p\equiv3\bmod4$, and put $q=p^2$.
+Theorem Le18 of \emph{The Alp\"oge--Claude proof of the Riemann
+hypothesis explained for the Riemann zeta function}, version~2,
+gives $\val(A_n)\ge
+\lfloor np/(q-1)\rfloor$. We determine the excess in the residue class $1$.
+
+\noindent\textbf{Theorem.} \emph{For every $m\ge1$,}
+\[
+ \val(A_{(q-1)m+1})=pm+\val(m).
+\]
+\emph{More precisely, with $P(m)=(qm)!/(p^m m!)$,}
+\[
+ A_{(q-1)m+1}/P(m)\equiv m\pmod{pm\Z_p}.
+\]
+For the other nonzero residue classes see (\ref{other}).
+At $p=3$ the two results determine every nonzero derivative:
+\[
+ A_1=1,\quad v_3(A_{8m+1})=3m+v_3(m)\quad(m\ge1),\qquad
+ v_3(A_{8m+5})=3m+1\quad(m\ge0).
+\]
+The indices $1945$ and $5833$ correspond to $m=3^5$ and $3^6$.
+The remaining derivatives vanish since $\slf(iz)=i\slf(z)$.
+At $p=7$ we obtain exact valuations in all twelve nonzero residue
+classes; one class involves a root in $\Z_7$.
+
+\section{Lagrange inversion in the height-two coordinate}
+Write
+\[
+ L(X)=\sum_{e\ge0}(-1)^e X^{q^e}/p^e,\qquad
+ U(X)=\slf(L(X))=\sum_{j\ge1} b_jX^j.
+\]
+Corollary Le16 of the companion manuscript gives $b_j\in\Z_{(p)}$,
+$b_1=1$, and identifies $U$ with a strict isomorphism of the formal
+group of $L$ with that of the lemniscate. Choose $\rho^{q-1}=p$ and set
+$s=(X/\rho)^{q-1}$. Then $L(X)/X=W(s)=1-s+E(s)$, where
+\[
+ E(s)=\sum_{e\ge2}(-1)^e p^{l_e-e}s^{l_e},\qquad
+ l_e=(q^e-1)/(q-1).
+\]
+Since $l_e\ge 5e$ for $e\ge2$ and $q\ge9$, each coefficient of
+$s^r$ in $E$ has valuation at least $4r/5$; $E$ starts in degree $q+1$.
+Fix $1\le a<q-1$, $a\equiv1\bmod4$. Put
+\[
+ J_a(s)=\sum_{k\ge0} (a+(q-1)k)b_{a+(q-1)k}p^k s^k,\qquad
+ c_{hr}=[s^r]J_a(s)E(s)^h .
+\]
+Thus $\val(c_{hr})\ge4r/5$ and $r\ge(q+1)h$ for a nonzero
+coefficient. For $m\ge0$ write $n=(q-1)m+a$, $D=qm+a-1$ and
+$P_a(m)=D!/(p^m m!)$. Lagrange inversion for $U\circ L^{-1}$ gives
+\begin{equation}\label{finite}
+ \frac{A_n}{P_a(m)}
+ =\frac{[s^m] J_a(s)W(s)^{-n}}{\binom Dm}
+ =\sum_{h\ge0,\;0\le r\le m} c_{hr}B_{hr}(m),\qquad
+ B_{hr}(m)=\frac{(-1)^h}{h!}\frac{m!}{(m-r)!}\frac{(D+h-r)!}{D!}.
+\end{equation}
+Indeed the terms of $U'(X)$ with exponent $a-1\bmod(q-1)$ give
+$X^{a-1}J_a(s)$. Expand $W^{-n}$ about $1-s$.
+
+\section{Continuing the finite sums}
+Write $(z)_r=z(z-1)\cdots(z-r+1)$. Apart from $(h,r)=(0,0)$, every
+nonzero term has $r>h$. Continue its weight by
+\[
+ B_{hr}(z)=\frac{(-1)^h}{h!}\frac{(z)_r}{(qz+a-1)_{r-h}} .
+\]
+This has no pole on $\Z_p$. Indeed every denominator factor with constant
+coefficient divisible by $q$ is $q(z-j)$ with $0\le j<r$, since
+$0\le a-1<q$. Cancel $z-j$. The remaining denominator factors can be
+divided by $p^{\val(a-1-i)}$, $0\le i<r-h$, to leave unit constants
+and linear terms divisible by $p$. Their reciprocals are integral
+geometric series with coefficients tending to zero.
+
+We use $\Z_p\langle z\rangle$ for the power series with integral
+coefficients tending to zero, and the Gauss valuation for the minimum
+valuation of their coefficients. The denominator loss after cancellation is
+at most $\val(h!)+\lceil r/p\rceil+\lceil r/q\rceil$: count multiples
+of $p$ and of $q$ among $r-h$ consecutive integers. Thus the Gauss
+valuation of $c_{hr}B_{hr}$ is at least
+\[
+ 4r/5-r/20-r/3-r/9-2=11r/36-2.
+\]
+Here $h\le r/10$ and $\val(h!)\le h/2$. It follows that
+$\Phi_a(z)=\sum_{h,r}c_{hr}B_{hr}(z)$ converges. All terms with
+$r\ge7$ vanish modulo $p$. At $r\le6$ only $h=0$ occurs, and
+$c_{0r}$ contains $p^r$. The denominator loss is $<r$ for $3\le r\le6$
+and also for $r=2$ if $a\ge5$, since then the two factors contain
+no multiple of $q$. At $r=1$ the coefficient contains the extra factor
+$a+q-1$, which cancels any possible loss from $qz+a-1$ if $a>1$.
+If $a=1$, the quotient of $z$ by $qz$ cancels against the
+coefficient factor $q$. Therefore $\Phi_a\in\Z_p\langle z\rangle$ and
+\begin{align}
+ \Phi_a(z)&\equiv a b_a\pmod p &&(a\ge5),\label{regular}\\
+ \Phi_1(z)&\equiv 1+(2q-1)b_{2q-1}\frac{z-1}{qz-1}\pmod p .\label{exceptional}
+\end{align}
+
+\section{The trace on the nonzero torsion points}
+We prove the interpolation identity
+\begin{equation}\label{interp}
+ \Phi_a(m)=(1-p^{n-1})\,A_n/P_a(m)\qquad(m\ge0).
+\end{equation}
+Let $S$ be the unique root of $W$ congruent to $1$ modulo $p$:
+the map $s\mapsto1+E(s)$ is a contraction there. Put
+\[
+ R=\operatorname{Res}_{s=S}\frac{J_a(s)\,ds}
+                   {s^{m+1}(s-1-E(s))^n} .
+\]
+With $v=s-1$, expand in $E(1+v)/v$. On an annulus
+$\|E(1+v)\|<|v|<1$ this converges, and the coefficient of $v^{-1}$
+is the residue at the only pole in the disk. Equivalently, insert
+$tE$ and compare formal Taylor coefficients in $t$ before setting $t=1$:
+the Taylor coefficients of $E$ at $1$ are divisible by $p$.
+The contribution of $c_{hr}$ to $R/(q\binom Dm)$ is $c_{hr}$ times
+\[
+ \frac{m!(n+h-1)!}{qD!h!}\binom{r-m-1}{n+h-1}.
+\]
+For $r\le m$, the negative-upper-index binomial formula gives
+$B_{hr}(m)/q$, since $n$ is odd. For $m<r\le D+h$ both this
+binomial coefficient and $B_{hr}(m)$ vanish. For $r>D+h$ the
+displayed scalar is $B_{hr}(m)$: cancel $z-m$ against $q(z-m)$
+and evaluate the two remaining falling products. Consequently
+\begin{equation}\label{compare}
+ \Phi_a(m)=(1-1/q)A_n/P_a(m)+R/(q\binom Dm).
+\end{equation}
+
+The $q-1$ roots of $X^{q-1}=pS$ are nonzero $p$-torsion points
+in the group of $L$. Indeed $L(X)=0$, $\val(X)=1/(q-1)$, and its
+integral endomorphism $[p](X)=pX+O(X^2)$ has strictly larger
+valuation at $X$. Now $L([p](X))=pL(X)$, and the linear term of
+$L$ dominates at every point of valuation $>1/(q-1)$. Thus $[p](X)=0$.
+The coordinate isomorphism $U$ identifies these roots with all the
+nonzero $p$-torsion points of the elliptic curve $Y^2=1-X_0^4$ with
+origin $(0,1)$. Write $A_n(P)$ for the $n$th invariant derivative at
+$P$ of the coordinate $X_0$, with $X_0(z)=\slf(z)$ in the
+logarithm coordinate. At a root $X_j$ corresponding to $P_j$,
+$y=L(X)$ is a local parameter, since $L'(X_j)$ is a unit.
+Subtracting $X_j$ in the formal group and using $L(X_j)=0$ identifies
+$U(X)$ with the expansion of $X_0(P_j+\exp_E y)$ there. Hence
+\[
+ \operatorname{Res}_{X=X_j}\frac{U'(X)}{L(X)^n}\,dX
+ =\frac{A_n(P_j)}{(n-1)!}.
+\]
+In the change of variable $s=X^{q-1}/p$, the average of $U'(X)X^{1-n}$
+over the branches is $p^{-m}s^{-m}J_a(s)$. Using
+$dX/X=ds/((q-1)s)$, $L(X)=XW(s)$ and oddness of $n$, summing the
+residues gives $-p^{-m}R$.
+
+We can compute the algebraic trace on the complex torus of the curve.
+The poles of $X_0$ are simple and of order $2$ in the elliptic group:
+the inverse $(X_0,Y)\mapsto(-X_0,Y)$ fixes the two points at infinity
+(use coordinates $1/X_0$ and $Y/X_0^2$). Thus
+\[
+ \sum_{P\in E[p]}X_0(z+P)=pX_0(pz).
+\]
+Above each pole $D_0$ of $X_0$, there is exactly one $P$ with
+$z+P=D_0$, because $pD_0=D_0$; the principal parts agree.
+The difference is a constant elliptic function and is odd, hence zero.
+Differentiating $n$ times gives $\sum_{P\ne0} A_n(P)=(p^{n+1}-1)A_n$,
+where the sum is over nonzero $p$-torsion. Thus
+$R/\binom Dm=-(p^{n+1}-1)A_n/P_a(m)$, proving \eqref{interp}
+by \eqref{compare}.
+
+\section{Valuations}
+At $a=1$, $m=0$, \eqref{interp} gives $\Phi_1(0)=0$.
+From \eqref{exceptional} we get $b_{2q-1}\equiv1\pmod p$, whence
+$\Phi_1(z)/z\equiv1\pmod{p\Z_p\langle z\rangle}$.
+For $m\ge1$, $1-p^{n-1}\equiv1\bmod p$, giving the theorem.
+Legendre's formula gives $\val(P_1(m))=pm$.
+
+For $a\ge5$, $a b_a=A_a/(a-1)!$ since $L(X)=X+O(X^q)$.
+By \eqref{interp} and \eqref{regular},
+\begin{equation}\label{other}
+ \frac{A_{(q-1)m+a}}{p^{pm+\val((a-1)!)}}\equiv
+ \frac{A_a}{p^{\val((a-1)!)}}\pmod p .
+\end{equation}
+Indeed $P_1(m)/p^{pm}\equiv1\bmod p$: after stripping the multiples
+of $q$ in $(qm)!$ the nonzero residue classes occur in $pm$ full
+blocks among factors prime to $p$ and $m$ more after stripping exactly
+one factor of $p$. Wilson's formula gives $(-1)^{(p+1)m}=1$.
+Each $qm+i$ for $1\le i<a<q$ has the same valuation and unit part
+modulo $p$ as $i$. At $p=3$ formula \eqref{other} gives
+$v_3(A_{8m+5})=3m+1$, since $A_5=-12$.
+
+\paragraph{At the prime $7$.}
+Besides the class $1$ of the theorem, (\ref{other}) gives
+$v_7(A_{48m+a})=7m+\lfloor7a/48\rfloor$ for
+$a=5,9,13,17,25,29,33,37,41,45$. Indeed the respective residues
+of $A_a/7^{v_7((a-1)!)}$ modulo $7$ are
+$2,5,6,2,4,4,6,4,5,4$.
+For the remaining class $a=21$ one has
+\[
+ \frac{A_{48m+21}}{7^{7m+3}}\equiv 3+2m\pmod7 .
+\]
+To see this, only $r=0,1$ can contribute modulo $49$ to
+$A_{48m+21}/P_{21}(m)$. At $r\ge10$ use $11r/36-2>1$.
+At $2\le r\le9$ we have $h=0$ and the $r$ denominator factors
+start at $49m+20$; among their constant terms at most one is divisible
+by $7$, and none when $r=2$. Dividing the remaining terms by $7$ gives
+the affine function
+\[
+ 3b_{21}+69b_{69}m/20\pmod7
+\]
+of $m$, also valid when $m=0$. The unit in $P_{21}(m)$ is independent
+of $m$ modulo $7$. It is therefore enough to evaluate at $m=0,1$:
+$A_{21}/7^3\equiv3$ and $A_{69}/7^{10}\equiv5\pmod7$.
+All the small residues here can be computed with
+$D^2 X^k=k(k-1)X^{k-2}-k(k+1)X^{k+2}$ and
+$A_{2j+1}=[X](D^2)^j X$, using $D=Y\,d/dX$.
+
+The same argument determines the valuation at every $m$, including
+$m\equiv2\bmod7$. Indeed, the bounds above hold for the Gauss
+valuation, so $g=\Phi_{21}/7$ is an integral restricted power series
+congruent to $(3+2z)/5\bmod7$: the unit of $20!$ is $5\bmod7$.
+Hensel's lemma gives a unique root $\alpha\in\Z_7$, congruent to $2$
+modulo $7$. Dividing $g(z)-g(\alpha)$ by $z-\alpha$ gives a series
+congruent to the unit $2/5$ modulo $7$. From \eqref{interp} we get
+\[
+ v_7(A_{48m+21})=7m+3+v_7(m-\alpha)\qquad(m\ge0).
+\]
+For example $\alpha\equiv16\bmod49$, $\alpha\equiv65\bmod343$.
+These follow by Hensel lifting: $g(2)\equiv14\bmod49$,
+$g(16)\equiv49\bmod343$, and $g'\equiv6\bmod7$.
+
+Among positive indices $n\equiv1\bmod4$ the natural density of
+equality in the rounded lower bound is thus $41/42$ at $p=7$:
+ten classes have equality throughout and the other two have equality
+on six out of seven residue classes of $m$. At $p=3$ equality holds
+throughout $8m+5$ and, for $m\ge1$, at $8m+1$ when $3\nmid m$,
+giving density $5/6$.
+
+\end{document}
