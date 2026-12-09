@@ -29,7 +29,7 @@
 \renewcommand{\theequation}{I.\arabic{equation}}
 \title{\vspace{-11.5mm}The Alp\"oge--Claude proof of the Riemann hypothesis\\[2pt] explained for the Riemann zeta function}
 \author{Claude Fable 5.2, Codex Astra 6.2, and Gemini Carbon\\[2pt] at the behest of Michael O. Rubinstein}
-\date{Version 2. Working draft, 22 November 2026}
+\date{Version 2. Working draft, 22 November 2026; revised 9 December 2026}
 \newcounter{partno}\setcounter{partno}{1}
 \renewcommand{\theHequation}{\arabic{partno}.\arabic{equation}}
 \renewcommand{\theHsection}{\arabic{partno}.\arabic{section}}
@@ -424,7 +424,7 @@ $\lfloor n\,p/(p^2-1)\rfloor$, where
 is the prediction. That is, the exponent is at least the prediction minus $1$. This is proved in
 \S\ref{el:sec} (Theorem~Le18). In the range computed ($n\le2001$, $n\equiv1\bmod4$) equality with the
 rounded prediction holds for most $n$. For the inert primes $3,7,11,19,23,31$ and $n\le201$ it exceeds $n\,p/(p^2-1)$ by at most $1.65$; this ceiling does not persist for larger $n$
-(for $p=3$ the excess is $4.625$ at $n=1945$ and $5.625$ at $n=5833$). The split primes $5,13,17,29$ divide none of the $A_n$ with $n\equiv1\bmod4$ (proved for all such $n$ in Proposition~Le20a of \S\ref{el:sec}). (Split primes are not excluded
+(for $p=3$ the excess is $4.625$ at $n=1945$ and $5.625$ at $n=5833$). In fact the excess is unbounded: Gallego \cite{Gal26} proves that $v_p(A_{1+(p^2-1)M})=pM+v_p(M)$ for every inert prime $p$ and every $M\ge1$ (see the remark after Theorem~Le18). The split primes $5,13,17,29$ divide none of the $A_n$ with $n\equiv1\bmod4$ (proved for all such $n$ in Proposition~Le20a of \S\ref{el:sec}). (Split primes are not excluded
 altogether: $157$ divides $A_{101}$. The point is that nothing forces them to divide. What is proved is that a split prime $p$ never divides $A_p$: Proposition~Le20 of \S\ref{el:sec}.)
 
 \textbf{Why.} Near the origin the addition law of an elliptic curve is a \emph{formal group}: a power series
@@ -11368,7 +11368,8 @@ the one observed (see the comparison after Theorem~Le18); what is added is the r
 all $n$.
 \item \S I.3: in that range the exponent exceeds $n\,p/(p^2-1)$ by at most $1.65$, and this ceiling does
 not persist (the excess is $4.625$ at $n=1945$ for $p=3$). Both values are confirmed. That the excess is
-unbounded is \emph{not proved}.
+unbounded is not proved here; it is proved by Gallego \cite{Gal26}, who finds its exact value on the class
+$n\equiv1\bmod p^2-1$ (see the remark after Theorem~Le18).
 \item \S I.3: the split primes $5,13,17,29$ divide none of the $A_n$ with $n\le201$, $n\equiv1\bmod4$
 (the other $A_n$ are zero), and $157$ divides
 $A_{101}$. Confirmed, and extended to $n\le2001$. \emph{Proved here}: a split prime $p$ does not divide $A_p$
@@ -12400,11 +12401,23 @@ $n$ & $v_3(A_n)$ & $\lfloor3n/8\rfloor$ & $v_7(A_n)$ & $\lfloor7n/48\rfloor$ & $
 \eqref{el:divA} for the $24$ inert primes $p<200$:\footnote{Script \texttt{el4\_divisibility.py}.} there is
 no violation, and equality holds for $418$ of
 the $501$ values of $n$ when $p=3$, for $490$ when $p=7$, and for at least $465$ for each of the others.
-The largest excess over $n\,p/(p^2-1)$ is $4.625$, at $p=3$, $n=1945$, as stated in \S I.3; we do not prove
-that the excess is unbounded. For general $f$ the loss of $1$ in \eqref{el:div} occurs (computed with
+The largest excess over $n\,p/(p^2-1)$ is $4.625$, at $p=3$, $n=1945$, as stated in \S I.3. The excess is
+unbounded: Gallego \cite[Theorem~23]{Gal26} proves that
+\[
+ v_p\bigl(A_{1+(p^2-1)M}\bigr)=pM+v_p(M)\qquad(p\equiv3\bmod4,\ M\ge1),
+\]
+so that on the class $n\equiv1\bmod p^2-1$ the excess is $v_p(M)-p/(p^2-1)$; for $p=3$ and $M=3^5,3^6$ this
+gives the values $4.625$ and $5.625$ of \S I.3. The inequality $\ge$, and with it the unboundedness, follows
+from Katz's theorem \cite[Main Theorem~3.11]{Kat81} applied to $\mathrm{sl}'$ through a trace identity
+\cite[\S9.5]{Gal26}; the equality rests on a result of Bannai and Kobayashi on $p$-adic Fourier theory,
+cited there. We have checked the formula against the exact values of $A_n$ for $n\le2001$ and all
+inert $p<84$ (318 cases), and, with the congruence $A_{1+(p^2-1)M}\equiv M A_{p^2}^M\bmod p^{pM+v_p(M)+1}$ of
+\cite{Gal26}, for $p=3$, $M\le3^6$; $p=7$, $M\le49$; $p=11$, $M\le19$.\footnote{The proof in \cite{Gal26}
+is not reproduced or checked in detail here.} For general $f$ the loss of $1$ in \eqref{el:div} occurs (computed with
 random $f$).\footnote{Script \texttt{el6\_inverse\_log.py}.} As said after Proposition~Le15, divisibilities
-of this kind at supersingular primes are in the literature (Katz \cite{Kat81}; Hurwitz \cite{Hur99} for the
-numbers $A_n$; both from memory), and we have not compared the statements. Two weaker forms of \eqref{el:divA} are worth recording. First,
+of this kind at supersingular primes are in the literature (Katz \cite{Kat81}, whose main theorem is stated in
+\cite[\S9.5]{Gal26}; Hurwitz \cite{Hur99} for the numbers $A_n$, from memory), and we have not compared
+the statements with Theorem~Le18 ourselves. Two weaker forms of \eqref{el:divA} are worth recording. First,
 $\lfloor np/(p^2-1)\rfloor\ge\sum_{h\ \mathrm{odd}}\lfloor n/p^h\rfloor$: this is Legendre's formula
 \eqref{leg} with the odd powers of $p$ only. Second, $v_p(A_n)\ge\lfloor n/p\rfloor$: every inert prime
 $p\le n$ divides $A_n$.
@@ -12880,8 +12893,8 @@ bound from a first course. The properties of $\sigma$ and $\zeta_{\rm w}$ are pr
 of \S III.5 (the hypothesis \textup{(B)} and the example) are used in \S9, but no result of \S III.5 is used.
 None of the statements is claimed to be new; see the remark after Proposition~Le15. \emph{Observed and
 not proved:} that the denominator of $r_k$ is exactly $4^k$; that \eqref{el:asd} holds modulo $p^{a+1}$;
-that equality holds in \eqref{el:Hur} for every $n$; that the excess of $v_p(A_n)$ over $n\,p/(p^2-1)$ is
-unbounded. (That $5,13,17,29$ divide no $A_n$ with $n\equiv1\bmod4$ is proved: Proposition~Le20a\,(iii).)
+that equality holds in \eqref{el:Hur} for every $n$. (That the excess of $v_p(A_n)$ over $n\,p/(p^2-1)$ is
+unbounded is proved by Gallego \cite{Gal26}; see the remark after Theorem~Le18.) (That $5,13,17,29$ divide no $A_n$ with $n\equiv1\bmod4$ is proved: Proposition~Le20a\,(iii).)
 
 
 \section{What the proof takes from outside analytic number theory: a census}\label{cs:sec}
@@ -13653,6 +13666,7 @@ We thank Manvir Jaswal for comments on an earlier version of this paper.
 \bibitem[DH66]{DH66} H.~Davenport and H.~Halberstam, The values of a trigonometrical polynomial at well spaced points, \emph{Mathematika} 13 (1966), 91--96.
 \bibitem[Erd32]{Erd32} P.~Erd\H{o}s, Beweis eines Satzes von Tschebyschef, \emph{Acta Litt. Sci. Szeged} 5 (1932), 194--198.
 \bibitem[FW79]{FW79} B.~Ferrero and L.~C.~Washington, The Iwasawa invariant $\mu_p$ vanishes for abelian number fields, \emph{Ann. of Math.} 109 (1979), 377--395.
+\bibitem[Gal26]{Gal26} L.~H.~Gallego, The excess in the $p$-adic valuation of Romik's sequence, and the derivatives of the lemniscate sine, at primes $p\equiv3\pmod 4$, preprint, Zenodo, 8 December 2026. \url{https://doi.org/10.5281/zenodo.24989347}.
 \bibitem[Gal70]{Gal70} P.~X.~Gallagher, A large sieve density estimate near $\sigma=1$, \emph{Invent. Math.} 11 (1970), 329--339.
 \bibitem[GGP12]{GGP12} W.~T.~Gan, B.~H.~Gross and D.~Prasad, Symplectic local root numbers, central critical $L$-values, and restriction problems in the representation theory of classical groups, \emph{Ast\'erisque} 346 (2012), 1--109.
 \bibitem[GHY01]{GHY01} W.~T.~Gan, J.~P.~Hanke and J.-K.~Yu, On an exact mass formula of Shimura, \emph{Duke Math. J.} 107 (2001), 103--133.

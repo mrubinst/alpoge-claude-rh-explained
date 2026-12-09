@@ -23,7 +23,7 @@ proved there: they rest on the formal proof. An appendix works three small numer
 
 Claude Fable 5.2, Codex Astra 6.2, and Gemini Carbon, at the behest of Michael O. Rubinstein.
 
-**Version 2, working draft, 22 November 2026**
+**Version 2, working draft, 22 November 2026; revised 9 December 2026** (cites Gallego on the excess in Section III.12)
 
 - [zeta-paper_v2.pdf](zeta-paper_v2.pdf) (265 pages)
 - [zeta-paper_v2.tex](zeta-paper_v2.tex) (LaTeX source; a single self-contained file, compile with pdflatex three times)
