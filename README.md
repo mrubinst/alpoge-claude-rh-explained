@@ -5,9 +5,9 @@ the language of classical analytic number theory. Both are works in progress.
 
 ## An outline of the shortened proof of the Riemann Hypothesis
 
-**Version 1.5, 27 November 2026**
+**Version 1.5.13, 27 November 2026; revised 11 December 2026**
 
-- [rh-outline.pdf](rh-outline.pdf) (45 pages)
+- [rh-outline.pdf](rh-outline.pdf) (57 pages)
 - [rh-outline.tex](rh-outline.tex) (LaTeX source; a single self-contained file, compile with pdflatex three times)
 
 A study guide, in fifteen steps, to the shortened Lean proof of the Riemann hypothesis and of the generalized
@@ -17,7 +17,7 @@ hypothesis to a one-sided bound for a sum over the primes inert in an imaginary 
 are proved in the paper and the fourth, a zero-density estimate, is outlined. Steps 5-10 explain the mechanism
 and deduce that bound from three theorems, A, B and C, of the Lean development; the deduction is proved in the
 paper. The three theorems themselves are stated and their proofs are outlined (Steps 11-14), but they are not
-proved there: they rest on the formal proof. An appendix works three small numerical examples.
+proved there: they rest on the formal proof. An appendix works small numerical examples, including lifts to lattices of rank two over Q(√−23).
 
 ## The Alpöge–Claude proof of the Riemann hypothesis explained for the Riemann zeta function
 

@@ -64,7 +64,7 @@ to Dirichlet $L$-functions. Numerical examples are provided in the appendix.
 
 \maketitle
 
-\begin{center}\small Version 1.5.7, 29 November 2026\end{center}
+\begin{center}\small Version 1.5.13, 11 December 2026\end{center}
 
 %======================================================================
 \setcounter{section}{-1}
@@ -89,7 +89,7 @@ to Dirichlet $L$-functions. Numerical examples are provided in the appendix.
 \end{enumerate}
 
 \medskip
-\noindent\hyperref[sec:examples]{\textbf{Worked examples.}} Appendix~\ref{sec:examples} carries out the construction of Steps \hyperref[step:6]{6}--\hyperref[step:10]{10} on three small models with actual numbers: a single vector, an $8\times8$ Gram determinant, and a chain of lifts over three classes of lattices.
+\noindent\hyperref[sec:examples]{\textbf{Worked examples.}} Appendix~\ref{sec:examples} carries out the construction of Steps \hyperref[step:6]{6}--\hyperref[step:10]{10} on small models with actual numbers: a single vector, an $8\times8$ Gram determinant, a chain of lifts over three classes of lattices, and lifts from lattices of rank one to lattices of rank two, first to orthogonal sums and then to all classes.
 
 \medskip
 Steps \hyperref[step:1]{1}--\hyperref[step:4]{4} make up the \emph{analytic reduction}: they reduce the Riemann hypothesis to an upper bound for one prime sum, for every prime $d$ in a fixed residue class. Steps \hyperref[step:5]{5}--\hyperref[step:8]{8} describe the object that proves that bound and why it works. Steps \hyperref[step:9]{9}--\hyperref[step:10]{10} derive the bound, and with it the Riemann hypothesis, from three theorems, A, B and C, and Steps \hyperref[step:11]{11}--\hyperref[step:14]{14} outline their proofs. The analytic reduction and the construction interact only through the bound \eqref{eq:goal} below, and the construction reaches it only through the main inequality (M) of Section~\ref{sec:abc}.
@@ -101,7 +101,7 @@ Before the details, here is how the argument fits together. The notation is coll
 \[
  S_d(y)=\sum_{\substack{n\le y\\ n\equiv1\,(\mathrm{mod}\ Q)}}\Lambda(n)\bigl(1-\chi_d(n)\bigr)\Bigl(\frac1n-\frac1y\Bigr)
 \]
-(see \eqref{eq:Sdef}), with a single parameter, the prime $d$. (The earlier two-prime formulation uses the factors $1+\chi_{q_{\mathrm{old}}}(n)$ and $1-\chi_d(n)$, with two prime parameters $q_{\mathrm{old}}$ and $d$.) Every prime dividing $Q$ splits in $K$. The construction requires $Q$ to be a multiple of $1680=2^4\cdot3\cdot5\cdot7$, for reasons that come from the arithmetic side: the factors $16$ and $3$ give $d\equiv7\pmod8$ and $d\equiv-1\pmod3$, so that $2$ and $3$ split, as the construction requires; and the factors $5$ and $7$, together with the powers of $2$ and $3$ in an auxiliary multiple $q$ of $Q$, ensure that the cyclotomic field used in the construction contains the roots of unity of order $5040=7!$. The Lean proof takes $Q=18480=1680\cdot11$, and so do we, although the factor $11$ is unnecessary (Section~\ref{sec:cm}).
+(see \eqref{eq:Sdef}), with a single parameter, the prime $d$. (The earlier two-prime formulation uses the factors $1+\chi_{q_{\mathrm{old}}}(n)$ and $1-\chi_d(n)$, with two prime parameters $q_{\mathrm{old}}$ and $d$.) Every prime dividing $Q$ splits in $K$. The construction requires $Q$ to be a multiple of $1680=2^4\cdot3\cdot5\cdot7$, for reasons that come from the arithmetic side: the factors $16$ and $3$ give $d\equiv7\pmod8$ and $d\equiv-1\pmod3$, so that $2$ and $3$ split, as the construction requires; and the factors $5$ and $7$, together with the powers of $2$ and $3$ in an auxiliary multiple $q$ of $Q$, ensure that the cyclotomic field used in the construction contains the roots of unity of order $5040=7!=80\cdot63$, which are used in particular for a count of places (Section~\ref{sec:cm}). The Lean proof takes $Q=18480=1680\cdot11$, and so do we, although the factor $11$ is unnecessary (Section~\ref{sec:cm}).
 
 Apart from powers of the ramified prime $d$, which are treated separately (Section~\ref{sec:thmA}), the factor $1-\chi_d(n)$ restricts the sum to odd powers of primes that are inert in $K$. For these, theta functions with complex multiplication by $K$ force divisibility by specified powers. The particular smoothing weight $\frac1n-\frac1y$ comes from the count of prime powers that arises on the arithmetic side.
 
@@ -517,8 +517,20 @@ For odd $h$ we call $-p^h\tau$ the \emph{partner} of $\tau$ at $p^h$. In the lit
 \end{equation}
 so that every inert prime is prime to $q$. This is a condition on $d$, and it is arranged by the congruence $d\equiv Q/2-1\pmod Q$: then $d\equiv7\pmod8$ and $d\equiv-1\pmod\ell$ for every odd prime $\ell\mid Q$, so $-d$ is a square modulo $8$ and modulo each such $\ell$. The moduli are constrained as follows \status{from the Lean}. In the proof $q=Q\cdot3^c\cdot2^s$ with $c\ge5$ and $s$ large; the extra powers of $2$ and $3$ make the number of special residues $\tau\equiv1\pmod Q$, which is $q/Q=f/\varphi(Q)$, as large as the construction needs. So $2$ and $3$ always divide $q$.
 \begin{itemize}[leftmargin=2em]
-\item $q$ must be divisible by $5040=7!=2^4\cdot3^2\cdot5\cdot7$, so that $E$ contains the roots of unity of order $5040$, which the global part of the construction uses. Since $q/Q$ is a product of powers of $2$ and $3$, the factors $5$ and $7$ must come from $Q$.
+\item In the present construction $q$ is divisible by $5040=7!=2^4\cdot3^2\cdot5\cdot7$, so that $E$ contains the roots of unity of order $5040$. The general theorems about CM fields that the construction uses are stated in the Lean for CM fields with this property, and they use it in two ways \status{from the Lean}.
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Through the roots of order $28$.} If $\zeta$ is a primitive $28$th root of unity, then $i=\zeta^7$ and $\omega=\zeta^2-\zeta^4-\zeta^8$ satisfy $i^2=-1$, $\bar i=-i$, $\omega+\bar\omega=1$ and $\omega\bar\omega=2$ (so $\omega=\frac{1\pm\sqrt{-7}}2$). In particular $y=i\omega$ is an algebraic integer with $y-\bar y=i$, a unit, so the field is unramified at every finite place over its maximal real subfield. The elements $i$ and $\omega$ are also used directly, in local statements about lattices and congruences.
+\item \emph{Through the factorization $5040=80\cdot63$.} The construction needs room to choose auxiliary places. Let $E'$ be a CM field containing the roots of unity of order $5040$, and $K'$ an imaginary quadratic subfield of $E'$. If $p$ splits in $K'$, $u$ is a prime of $K'$ above $p$, and $a$, $b$ are any two finite places of $E'$, then some place $v$ of $E'$ above $u$ has $v,\bar v\notin\{a,b\}$. (This is applied to the field $E$ of the proof and to extensions of it, and to quadratic subfields other than $K$.) The proof is a count. A prime $p\ne2,5$ is unramified in $\Q(\zeta_{80})$, and $p^4\equiv1\pmod{80}$, so there are at least $\varphi(80)/4=8$ primes of $\Q(\zeta_{80})$ above $p$. A prime $p\ne3,7$ is unramified in $\Q(\zeta_{63})$, and $p^6\equiv1\pmod{63}$, so there are at least $\varphi(63)/6=6$ primes of $\Q(\zeta_{63})$ above $p$. Every prime is of one of these two kinds, so $E'$ has at least $6$ places above $p$. If no $v$ as required existed, all places of $E'$ above $u$, and with them their conjugates, the places above $\bar u$, would lie in $\{a,b,\bar a,\bar b\}$; then $E'$ would have at most $4$ places above $p$.
+\end{itemize}
+In the compact edition we found no other use of more than the roots of order $28$, by the following test. In an isolated copy the hypothesis was replaced by a primitive $28$th root, its extraction adjusted ($\zeta^{180}$ became $\zeta$), and the proof of the statement about places replaced by \texttt{sorry}. The edition then builds, and the final theorem depends on that one unproved statement \status{checked}. This is a dependency check, not a weakening of the hypothesis: the statement about places is false for a field that contains only the roots of order $28$. For $E'=\Q(\zeta_{28})$, $K'=\Q(\sqrt{-7})$ and $p=2$, the prime $2$ splits in $K'$, has order $3$ modulo $7$ and ramifies in $\Q(i)$, so $E'$ has two places above $2$, one above each prime of $K'$. (The expanded edition also takes a cube root of unity from the hypothesis, to show that the residue fields have at least $4$ elements.) So the pair of subfields $\Q(\zeta_{80})$, $\Q(\zeta_{63})$ explains the number $5040=\mathrm{lcm}(80,63)$, and the prime $5$, in the present construction. Since $q/Q$ is a product of powers of $2$ and $3$, the factors $5$ and $7$ must come from $Q$.
 \item By \eqref{eq:qsplit} the primes $2$ and $3$, which divide $q$, must split in $K$. With $d\equiv Q/2-1\pmod Q$ this requires $16\mid Q$ (to get $d\equiv7\pmod 8$) and $3\mid Q$ (to get $d\equiv-1\pmod 3$).
+\item Independently of \eqref{eq:qsplit}, the marked CM normalization used in this construction (of the theta function $\theta$ and of the CM curves) requires $d\equiv7\pmod8$, that is, that $2$ splits in $K$ \status{from the Lean}. With $\omega_0=\frac{1+\sqrt{-d}}2$, the norm $\omega_0\bar\omega_0=\frac{1+d}4$ is then even, and:
+\begin{itemize}[leftmargin=1.5em]
+\item of the three nonzero half-periods of a lattice with complex multiplication by $\cO_K$, one is killed by $\omega_0$, one by $\bar\omega_0$, and exactly one, the point $t_0$ of \eqref{eq:thetadef}, by neither (if $2$ were inert, $\frac{1+d}4$ would be odd and all three would qualify);
+\item if $\chi_\theta(l)$ denotes the multiplier of $\theta$, then $\chi_\theta(\omega_0l)=\chi_\theta(\bar\omega_0l)=1$ for $l\in\Lambda$; this identifies it with the canonical CM multiplier used in the construction (in \texttt{Lib/CM/Sigma/\allowbreak ThetaSections.lean}; the basic transformation law of $\theta$ does not need it);
+\item the discriminant $a_1^4-64$ of the normalized curve is shown to be a unit at every prime by moving through the class group with isogenies of degree $2$, which come from the prime above $2$ (\texttt{Lib/CM/GoodReduction.lean}).
+\end{itemize}
+Thus splitting at $2$ enters both the partner argument and the marked CM normalization used here. In the chosen progression $d\equiv Q/2-1\pmod Q$, the requirement $d\equiv7\pmod8$ is ensured by $16\mid Q$.
 \item The special residues are the classes $\tau\equiv\pm1\pmod Q$ (Section~\ref{sec:abc}), and their separation is used at several points of the proof. This is also why the prime sum is restricted to $n\equiv1\pmod Q$.
 \end{itemize}
 Hence $1680=2^4\cdot3\cdot5\cdot7$ must divide $Q$. The Lean development takes $Q=18480=1680\cdot11$, but the factor $11$ is unnecessary: we rebuilt both the readable and the compact editions of the Lean proof with $1680$ in place of $18480$ throughout and the small-prime bound adjusted ($p\ge13$ becomes $p\ge11$), and both compile without errors, with the same three standard axioms \status{checked}. With $Q=18480$ the primes $2,3,5,7,11$ split, so every inert prime is at least $13$; this is a consequence of \eqref{eq:qsplit}, not a separate requirement.
@@ -597,7 +609,7 @@ This is why CM derivatives see the inert primes, and only them. (In the language
 \subsection*{Two kinds of CM functions}
 Two different functions attached to a CM lattice $\Lambda$ occur in this paper, and they should not be confused.
 \begin{itemize}[leftmargin=2em]
-\item \emph{An elliptic function}, such as $\sl$, or $t=-2\wp/\wp'$ for a general lattice. It is meromorphic and doubly periodic, with poles at a finite distance $\rho$ from $0$. By Cauchy's inequality its $j$-th derivative at $0$ is at most $j!\,r^{-j}\max_{|z|=r}|f|$ for every $r<\rho$; for $\sl$ and $t$, whose poles are simple, the expansion at the nearest poles shows that it has size about $j!\,\rho^{-j}$ along the indices where it does not vanish. It is divisible by the inert primes at the rate $jp/(p^2-1)$. The examples of this section and of Appendix~\ref{sec:examples} are of this kind.
+\item \emph{An elliptic function}, such as $\sl$, or $t=-2\wp/\wp'$ for a general lattice. It is meromorphic and doubly periodic, with poles at a finite distance $\rho$ from $0$. By Cauchy's estimate its $j$-th derivative at $0$ is at most $j!\,r^{-j}\max_{|z|=r}|f|$ for every $r<\rho$; for $\sl$ and $t$, whose poles are simple, the expansion at the nearest poles shows that it has size about $j!\,\rho^{-j}$ along the indices where it does not vanish. It is divisible by the inert primes at the rate $jp/(p^2-1)$. The examples of this section and of Appendix~\ref{sec:examples} are of this kind.
 \item \emph{A theta function}. The function $\theta$ that the proof differentiates is entire: it is a translate of a sigma function $\sigma_\Lambda$ of the lattice by a half-period $t_0$, multiplied by an exponential and normalized so that $\theta(0)=1$,
 \begin{equation}\label{eq:thetadef}
  \theta(z)=\exp\Bigl(-\frac{\pi z\,\bar t_0}{A_\Lambda}\Bigr)\frac{\sigma_\Lambda(z+t_0)}{\sigma_\Lambda(t_0)},
@@ -668,16 +680,54 @@ The classical formula explains why $\frac{L'}L(1,\chi_d)$ appears. The construct
 \end{equation}
 while \eqref{eq:CS} gives $\omega_{\mathrm{CS}}=\sqrt\pi\,\Gamma(\frac14)/\Gamma(\frac34)=2\varpi$, by $\Gamma(\frac14)\Gamma(\frac34)=\pi\sqrt2$.
 
-\emph{Lerch's formula} \cite{Lerch}. For the Hurwitz zeta function $\zeta(s,x)$,
+\emph{A derivation of \eqref{eq:CS}.} The formula follows from three classical facts: Lerch's evaluation of the Hurwitz zeta function at $s=0$, Kronecker's limit formula, and the expression of the discriminant of a lattice through Dedekind's eta function. The first evaluates $\frac{L'}L(1,\chi_d)$ through values of $\Gamma$, the second through the lattices of the ideal classes of $K$, and the third relates those lattices to $\omega$. Every step holds for any imaginary quadratic field of fundamental discriminant $-d$, with $\chi_d$ its primitive quadratic character and $e_K=|\mu_K|$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \emph{Hurwitz zeta functions and Lerch's formula} \cite{Lerch}. For $0<x\le1$ and $\re s>1$ let $\zeta(s,x)=\sum_{n\ge0}(n+x)^{-s}$. Grouping the integers $n\ge1$ by their residues $a$ modulo $d$, $n=kd+a$,
+\begin{equation}\label{eq:hurwitzsplit}
+ L(s,\chi_d)=\sum_{a=1}^{d-1}\chi_d(a)\sum_{k\ge0}(kd+a)^{-s}=d^{-s}\sum_{a=1}^{d-1}\chi_d(a)\,\zeta\Bigl(s,\frac ad\Bigr),
+\end{equation}
+and this identity persists for the analytic continuations. Lerch's formula is
 \begin{equation}
  \frac{\partial}{\partial s}\zeta(s,x)\Big|_{s=0}=\log\Gamma(x)-\tfrac12\log(2\pi).
 \end{equation}
-Since $L(s,\chi_d)=d^{-s}\sum_{a=1}^{d-1}\chi_d(a)\zeta(s,a/d)$ and $\sum_a\chi_d(a)=0$, this gives
+Differentiating \eqref{eq:hurwitzsplit} at $s=0$, and using $\sum_a\chi_d(a)=0$, which removes the constant $-\frac12\log2\pi$,
 \begin{equation}\label{eq:lerch}
  \sum_{a=1}^{d-1}\chi_d(a)\log\Gamma\Bigl(\frac ad\Bigr)=L'(0,\chi_d)+L(0,\chi_d)\log d .
 \end{equation}
+Dirichlet's class number formula $h_K=e_K\sqrt d\,L(1,\chi_d)/(2\pi)$ {\cite[Ch.~6, (15)]{Davenport}} and the functional equation $L(0,\chi_d)=\sqrt d\,L(1,\chi_d)/\pi$ {\cite[Ch.~9, (13)--(14)]{Davenport}} give $L(0,\chi_d)=2h_K/e_K$, so $\frac{L'}L(0,\chi_d)=\frac{e_K}{2h_K}\sum_a\chi_d(a)\log\Gamma(\frac ad)-\log d$. The functional equation of $\Lambda(s)=(d/\pi)^{(s+1)/2}\Gamma(\frac{s+1}2)L(s,\chi_d)=\Lambda(1-s)$, with $\frac{\Gamma'}\Gamma(\frac12)=-\gamma-2\log2$ and $\frac{\Gamma'}\Gamma(1)=-\gamma$, gives $\frac{L'}L(0,\chi_d)+\frac{L'}L(1,\chi_d)=-\log\frac d\pi+\gamma+\log2$. Hence
+\begin{equation}\label{eq:lerchone}
+ \frac{L'}{L}(1,\chi_d)=\gamma+\log2\pi-\frac{e_K}{2h_K}\sum_{a=1}^{d-1}\chi_d(a)\log\Gamma\Bigl(\frac ad\Bigr).
+\end{equation}
+\item \emph{Kronecker's limit formula} \cite{siegelTata}. For $\tau$ in the upper half-plane, $y=\im\tau$ and $\eta(\tau)=e^{\pi i\tau/12}\prod_{n\ge1}(1-e^{2\pi in\tau})$, the series $E(\tau,s)=\sum'_{m,n}y^s|m+n\tau|^{-2s}$ (over $(m,n)\ne(0,0)$, $\re s>1$) satisfies
+\begin{equation}
+ E(\tau,s)=\frac\pi{s-1}+2\pi\Bigl(\gamma-\log2-\log\bigl(\sqrt y\,|\eta(\tau)|^2\bigr)\Bigr)+O(s-1).
+\end{equation}
+For each ideal class $\mathcal C$ of $K$ take the reduced form $(a_{\mathcal C},b_{\mathcal C},c_{\mathcal C})$ of discriminant $-d$, and put $\tau_{\mathcal C}=\frac{-b_{\mathcal C}+\sqrt{-d}}{2a_{\mathcal C}}$, $y_{\mathcal C}=\im\tau_{\mathcal C}=\frac{\sqrt d}{2a_{\mathcal C}}$. With $I_{\mathcal C}=a_{\mathcal C}(\Z+\Z\tau_{\mathcal C})$ and $\alpha=a_{\mathcal C}(m-n\tau_{\mathcal C})$, the ideal $(\alpha)I_{\mathcal C}^{-1}$ is integral, of norm $a_cm^2+b_cmn+c_cn^2=a_{\mathcal C}|m-n\tau_{\mathcal C}|^2$, and each integral ideal of the class of $I_{\mathcal C}^{-1}$ arises from exactly $e_K$ pairs $(m,n)\ne(0,0)$; inversion permutes the classes. Since $a_cy_{\mathcal C}=\sqrt d/2$,
+\begin{equation}
+ \zeta(s)L(s,\chi_d)=\zeta_K(s)=\frac1{e_K}\Bigl(\frac{\sqrt d}2\Bigr)^{-s}\sum_{\mathcal C}E(\tau_{\mathcal C},s).
+\end{equation}
+The residues at $s=1$ give the class number formula. The constant terms, $\gamma L(1,\chi_d)+L'(1,\chi_d)$ on the left, divided by the residue, give
+\begin{equation}\label{eq:kronL}
+ \frac{L'}{L}(1,\chi_d)=\gamma-\log2-\tfrac12\log d-\frac2{h_K}\sum_{\mathcal C}\log\Bigl(\sqrt{y_{\mathcal C}}\,|\eta(\tau_{\mathcal C})|^2\Bigr).
+\end{equation}
+This is \eqref{eq:exKron} of Appendix~\ref{sec:examples}; the Lean proves an equivalent form, for the primes $d\equiv7\pmod8$ used here and the lattices scaled as in \eqref{eq:thetadef} \status{from the Lean}. This determines the period up to an algebraic factor; the exact normalization $\Omega$ used in the proof is a further theorem of the Lean.
+\item \emph{The eta function and the period.} For the lattice $\Lambda_\tau=\Z+\Z\tau$ one has $g_2^3-27g_3^2=(2\pi)^{12}\eta(\tau)^{24}$, and scaling a lattice by $\lambda$ multiplies this discriminant by $\lambda^{-12}$. Since $j(\tau_{\mathcal C})$ is algebraic, there is $\lambda_{\mathcal C}$ for which the lattice $\lambda_{\mathcal C}\Lambda_{\tau_{\mathcal C}}$ has algebraic invariants $g_2,g_3$; its discriminant $\Delta_{\mathcal C}$ is then algebraic and nonzero. The curves $\C/\lambda_{\mathcal C}\Lambda_{\tau_{\mathcal C}}$ all have complex multiplication by $\cO_K$, so they are isogenous over $\bar\Q$ to the curve $E_0$, and an isogeny between curves defined over $\bar\Q$ multiplies the invariant differential by an algebraic number \cite{silverman}. Hence $\lambda_{\mathcal C}=\beta_{\mathcal C}\,\omega$ with $\beta_{\mathcal C}$ algebraic, and
+\begin{equation}
+ \sqrt{y_{\mathcal C}}\,|\eta(\tau_{\mathcal C})|^2=\frac{\sqrt{y_{\mathcal C}}\,|\lambda_{\mathcal C}|\,|\Delta_{\mathcal C}|^{1/12}}{2\pi}=\frac{|\omega|}{2\pi}\cdot(\text{a positive algebraic number}),
+\end{equation}
+because $y_{\mathcal C}$, $|\beta_{\mathcal C}|$ and $|\Delta_{\mathcal C}|^{1/12}$ are algebraic.
+\end{enumerate}
+\emph{Conclusion.} Equating \eqref{eq:lerchone} and \eqref{eq:kronL} gives
+\begin{equation}\label{eq:CSeta}
+ \prod_{\mathcal C}\sqrt{y_{\mathcal C}}\,|\eta(\tau_{\mathcal C})|^2=\bigl(4\pi\sqrt d\bigr)^{-h_K/2}\prod_{a=1}^{d-1}\Gamma\Bigl(\frac ad\Bigr)^{e_K\chi_d(a)/4},
+\end{equation}
+the Chowla--Selberg formula as a product over the ideal classes. By (iii) its left side is $(|\omega|/2\pi)^{h_K}$ times an algebraic number. Taking $h_K$-th roots, $|\omega|$ is an algebraic number times $2\pi(4\pi)^{-1/2}\prod_a\Gamma(\frac ad)^{e_K\chi_d(a)/(4h_K)}=\omega_{\mathrm{CS}}$. Finally $\omega/|\omega|$ is algebraic: the complex conjugate of $E_0$ also has complex multiplication by $\cO_K$, and its lattice of periods is $\bar\omega\bar{\mathfrak a}$, so $\bar\omega/\omega$ is algebraic by the same argument, and $(\omega/|\omega|)^2=\omega/\bar\omega$. This proves \eqref{eq:CS} \status{proved, from the three classical facts; \eqref{eq:lerchone}, \eqref{eq:kronL} and \eqref{eq:CSeta} checked numerically to $40$ digits for $D=-4,-7,-23,-839$}.
 
-\emph{The period and $\frac{L'}L(1,\chi_d)$} \status{proved, from \eqref{eq:CS} and \eqref{eq:lerch}}. Dirichlet's class number formula $h_K=e_K\sqrt d\,L(1,\chi_d)/(2\pi)$ {\cite[Ch.~6, (15)]{Davenport}} and the functional equation $L(0,\chi_d)=\sqrt d\,L(1,\chi_d)/\pi$ {\cite[Ch.~9, (13)--(14)]{Davenport}} give $L(0,\chi_d)=2h_K/e_K$. With this, \eqref{eq:CS} and \eqref{eq:lerch} give $\log\omega_{\mathrm{CS}}=\frac12\log\pi+\frac12\bigl(\frac{L'}L(0,\chi_d)+\log d\bigr)$. The functional equation of $\Lambda(s)=(d/\pi)^{(s+1)/2}\Gamma(\frac{s+1}2)L(s,\chi_d)=\Lambda(1-s)$ gives $\frac{L'}L(0,\chi_d)+\frac{L'}L(1,\chi_d)=-\log\frac d\pi+\gamma+\log2$. Hence
+\emph{The period and $\frac{L'}L(1,\chi_d)$} \status{proved, from \eqref{eq:CS} and \eqref{eq:lerchone}}. By \eqref{eq:CS} and \eqref{eq:lerchone},
+\begin{equation}
+ \log\omega_{\mathrm{CS}}=\tfrac12\log\pi+\frac{e_K}{4h_K}\sum_{a=1}^{d-1}\chi_d(a)\log\Gamma\Bigl(\frac ad\Bigr)=\tfrac12\log\pi+\tfrac12\Bigl(\gamma+\log2\pi-\frac{L'}L(1,\chi_d)\Bigr).
+\end{equation}
+Hence
 \begin{equation}\label{eq:period}
  |\omega_{\mathrm{CS}}|^2=2\pi^2\exp\Bigl(\gamma-\frac{L'}{L}(1,\chi_d)\Bigr).
 \end{equation}
@@ -712,7 +762,7 @@ In the language of Section~\ref{sec:abc}, the family has \emph{covolume} at most
  D\bigl(h-3\mathcal E\bigr)\ \le\ c+2\delta .
 \end{equation}
 \end{enumerate}
-Property (H2) plays the role of Chebyshev's upper bound $\binom{2n}n\le4^n$ after the primes have been divided out, and (H3) the role of ``a nonzero integer is at least $1$'' (Section~\ref{sec:cheb}). The same $h$ appears in both: it is the size of a vector less the divisibility it is guaranteed. Because $n\le D$, it cancels when (H2) and (H3) are combined, and Section~\ref{sec:abc} shows that what is left is the main inequality $m\cdot\mathrm{rem}\le fa(\log b)^5$. Section~\ref{sec:sqrt} turns this into the bound for $R(x)$. Properties (H2) and (H3) are Theorems (A)--(C) \status{from the Lean}. This section describes the determinant and the vectors, from the general shape down to the entries. Appendix~\ref{sec:examples} works out three small examples with actual numbers: a single vector, an $8\times8$ Gram determinant, and a chain of lifts over three classes of lattices. It also shows where the uncontrolled cofactor sits and recalls how the proof deals with it.
+Property (H2) plays the role of Chebyshev's upper bound $\binom{2n}n\le4^n$ after the primes have been divided out, and (H3) the role of ``a nonzero integer is at least $1$'' (Section~\ref{sec:cheb}). The same $h$ appears in both: it is the size of a vector less the divisibility it is guaranteed. Because $n\le D$, it cancels when (H2) and (H3) are combined, and Section~\ref{sec:abc} shows that what is left is the main inequality $m\cdot\mathrm{rem}\le fa(\log b)^5$. Section~\ref{sec:sqrt} turns this into the bound for $R(x)$. Properties (H2) and (H3) are Theorems (A)--(C) \status{from the Lean}. This section describes the determinant and the vectors, from the general shape down to the entries. Appendix~\ref{sec:examples} works out small examples with actual numbers: a single vector, an $8\times8$ Gram determinant, a chain of lifts over three classes of lattices, and lifts into lattices of rank two, including those that are not orthogonal sums. It also shows where the uncontrolled cofactor sits and recalls how the proof deals with it.
 
 \subsection*{Why a Gram determinant}
 For vectors $v_1,\dots,v_n$ the Gram determinant
@@ -985,6 +1035,20 @@ span the source space $S$. Moreover the target forms obtained from integral sour
 \end{equation}
 
 \end{itemize}
+
+\paragraph{Theorem~C as a statement about lattices.} The following observation is due to W.~Sawin \cite{sawin}, in comments on K.~Pratt's note \cite{pratt}, which restates Theorems A--C in the language of linear algebra used here; Pratt's formulation is what makes it visible \status{interpretation in a lattice model; not used in the Lean; audited by Codex and AGY}.
+\begin{itemize}[leftmargin=2em]
+\item \emph{A number field.} Sawin suggests that the vector spaces can be defined over one number field $F$, with ``every automorphism $\sigma$ of $\C$'' replaced by ``every complex embedding of $F$''. This is immediate for any finite list of the objects; since the allowed twists may have any finite conductor away from the specified primes, and the proof chooses a twist for each reading, the whole construction needs an additional argument. For a finite family of twists, for instance those used at the finitely many primes that enter the product formula, everything is defined over one CM field.
+\item \emph{The index as a colength.} Suppose that at a prime $\mathfrak p$ of $F$ above $\ell$ the integrality conditions on the lifts $\Theta_\xi$ come from one local lattice $L_{\mathfrak p}$ (in our definition, simultaneously for the twists allowed at $\ell$), and let $M_{\mathfrak p}$ be the local span of the family. Then the least valuation of $\det U$ in the definition of the index is the length of $M_{\mathfrak p}/(M_{\mathfrak p}\cap L_{\mathfrak p})$: the rows of an admissible $U$ give a sublattice of the intersection, and a basis of the intersection attains the bound (Smith normal form). So the index measures how far the family is from lying in the integral lattice.
+\item \emph{Saturated sublattices.} If the local lattices come from one full lattice $\bar T$ over $\cO_F$, let $W$ be the span of the family, $M$ its $\cO_F$-span and $N=\bar T\cap W$. For $F=\Q$,
+\begin{equation}\label{eq:sawin}
+ \log\operatorname{covol}^2(M\cap N)=\log\operatorname{covol}^2(M)+2\log[M:M\cap N],
+\end{equation}
+and $M\cap N$ has finite index in $N$. So a lower bound for the covolumes of the saturated sublattices $N$ of rank at least $(1-4/b^2)D$ would give Theorem~C, and for $F=\Q$ the converse holds in this model (take a basis of $N$). Over a number field the global covolume is an average over the embeddings, while the hypotheses of Theorem~C bound every embedding separately, so the equivalence holds only in the rational model. Minimal covolumes of sublattices define the slopes of a lattice (Stuhler, Grayson, Bost), which, as Sawin remarks, occurred in the earlier proof.
+\item \emph{Duality.} For a saturated sublattice, $\operatorname{covol}(N)=\operatorname{covol}(\bar T)\cdot\operatorname{covol}(\bar T^\vee\cap W^\perp)$, where $\bar T^\vee\cap W^\perp$ is the annihilator of $W$ in the $\cO_F$-linear dual lattice, all covolumes being taken for the untwisted metric and normalized by $[F:\Q]$ (with $F$ a CM field, so that the algebraic complement $W^\perp$ is the orthogonal complement at every embedding), and $W^\perp$ has dimension at most $4D/b^2$ \status{classical duality, applied here to the lattice model}. So such a lower bound splits into one for the covolume of $\bar T$ and one for sublattices of small rank of the dual lattice.
+\end{itemize}
+This does not make Theorem~C easier; it says what kind of statement it is. The index is the colength of $M\cap N$ in $M$, not the index $[N:M\cap N]$ of the span (compare the remark at the end of this section).
+
 \subsection*{The cancellation}
 Write $\mathcal E=fa(\log b)^4$. By (B) the images of $S$ under a set $T$ of translations span at least $(1-4/b^2)D$ dimensions, with $|T|\cdot\dim S\le5D\log(1+2b^2)$ (Theorem~\ref{thm:B}). By (A) the short integral forms span $S$, so their images span the same space, and one can choose $n\ge(1-4/b^2)D$ independent target forms among the images of short integral forms. Their index is at most $\delta\le|T|\cdot\dim S\cdot2fa(\log b)^3\le10D\log(1+2b^2)\,fa(\log b)^3$. Hadamard's inequality gives the covolume bound
 \begin{equation}
@@ -1009,6 +1073,21 @@ and since $\log(1+2b^2)\le3\log b$ for large $b$, the right side is at most $f\,
 \status{(A), (B), (C) from the Lean; the deduction proved here}. The hypothesis $n\ge(1-4/b^2)D$ is needed for Theorem C, since only a family that nearly fills the space can have a lower bound of size $Dh$; the deduction itself uses only $n\ge D/2$.
 
 Theorem C is the analogue of ``a nonzero integer is at least $1$'' and is the hard part; its proof is outlined in Section~\ref{sec:thmC}. The product formula by itself gives only a comparison of size with denominators. It does not produce the term $Dh$: that is the arithmetic content of Theorem C, and it is why the determinant cannot simply be replaced by some other large integer.
+
+\subsection*{A comparison with the class number formula}
+An unrefereed report \cite{axiom}, which proposes an extension of the proof to totally real fields, suggests an analogy with the class number formula (its Section~2.1)
+\begin{equation}
+ L(1,\chi_{-d})=\frac{2\pi h_K}{w\sqrt d}.
+\end{equation}
+Here $-d$ is a fundamental negative discriminant, $\chi_{-d}$ its primitive quadratic character, and $h_K$ and $w$ are the class number and the number of roots of unity of $K=\Q(\sqrt{-d})$. The formula expresses an analytic quantity as an explicit factor times a positive integer, and since a positive integer is at least $1$ it gives $L(1,\chi_{-d})\ne0$.
+
+An elementary model shows what corresponds to this. Let $v_1,\dots,v_D$ be independent vectors in a Euclidean lattice $L$ of rank $D$, let $C=[L:\sum_i\Z v_i]$ be the index of the lattice they span, and let $H$ be their Gram determinant. Then
+\begin{equation}\label{eq:classnumber}
+ \sum_i\log\|v_i\|^2=2\log\operatorname{covol}(L)+2\log C+A,\qquad A=\log\frac{\prod_i\|v_i\|^2}{H}\ge0 .
+\end{equation}
+The index $C$ is a positive integer, and $A$ is the defect in Hadamard's inequality. So the lengths of the vectors bound the covolume of $L$ from above, with two nonnegative losses. In the report's reading, $C$ plays the part of the class number: it is the cofactor of Section~\ref{sec:cheb}, now an index of lattices.
+
+In the proof no such integer $C$ has been identified, and the analogy is not used \status{analogy; not used in the proof}. The family has at first fewer than $D$ vectors, the lifts have denominators, and the comparison is made with different twists at different primes. The index $\delta$ of this section is a different quantity from $C$: it bounds the cost of making the chosen lifts integral, not the index of their span. (In rank one, the vector $100$ has no denominator and spans a sublattice of index $100$ in $\Z$, while the vector $\frac12$ has a denominator and spans no sublattice of $\Z$.) Theorem~C supplies the lower bound relative to the baseline $Dh$, after completion to a basis and comparison with twists; that a positive integer is at least $1$ would not give $Dh$. Comparing with the upper bound from Theorem~A and Hadamard's inequality eliminates the baseline and gives (M).
 
 %======================================================================
 \section{Iteration and the square root}\label{sec:sqrt}
@@ -1287,7 +1366,7 @@ What is new is the global object and its lower bound: Gram determinants of algeb
 \appendix
 \section{Worked examples}\label{sec:examples}
 
-This appendix carries out the construction of Section~\ref{sec:det} on three small models, with every ingredient written out: derivatives of a function with complex multiplication, the Gaussian norm, a Gram determinant, its size and its factorization, classes of lattices, class sums, and a chain of lifts. All numbers are \status{computed}: the algebraic arithmetic is exact, and logarithms are evaluated numerically. The models are not the objects of the proof. They use one complex variable, where the proof uses $f\ge3840$; they have no Poincar\'e series, no target forms and no twists; and nothing in them corresponds to Theorem~C. What they show is the bookkeeping of the upper-bound side: how size, divisibility and the period are compared, and where the uncontrolled cofactor sits.
+This appendix carries out the construction of Section~\ref{sec:det} on small models, with every ingredient written out: derivatives of a function with complex multiplication, the Gaussian norm, a Gram determinant, its size and its factorization, classes of lattices, class sums, a chain of lifts, lattices of maps of rank two, and a sum over all classes of a genus. All numbers are \status{computed}: the algebraic arithmetic is exact, and logarithms (and, in A.6, the Gaussian sums) are evaluated numerically. The models are not the objects of the proof. They use one complex variable for each direction of differentiation and lattices of rank at most two over $K$, where the proof uses $f\ge3840$ embeddings and lattices of enormous rank over $E$; they have no Poincar\'e series, no target forms and no twists; and nothing in them corresponds to Theorem~C. What they show is the bookkeeping of the upper-bound side: how size, divisibility and the period are compared, and where the uncontrolled cofactor sits.
 
 \subsection*{A.1. One vector: size against the prime sum}
 Take the lemniscate sine of Section~\ref{sec:cm}, with $A_n=\sl^{(n)}(0)$, and the one-term vector $c_nz^n$, $c_n=A_n/n!$. In the Gaussian norm its squared length is $A_n^2/n!$. Put
@@ -1377,7 +1456,7 @@ Four things can be read off.
 \end{itemize}
 
 \subsection*{A.3. Three classes: $K=\Q(\sqrt{-23})$}
-The field $\Q(\sqrt{-23})$ has class number $3$. Its classes are those of the forms $x^2+xy+6y^2$ and $2x^2\pm xy+3y^2$, with lattices $[1,\tau_c]$, $\tau_c=(-b_c+\sqrt{-23})/(2a_c)$, $(a_c,b_c)=(1,1),(2,1),(2,-1)$. The three $j$-invariants are the roots of
+The field $\Q(\sqrt{-23})$ has class number $3$. Its classes are those of the forms $x^2+xy+6y^2$ and $2x^2\pm xy+3y^2$, with lattices $[1,\tau_{\mathcal C}]$, $\tau_{\mathcal C}=(-b_{\mathcal C}+\sqrt{-23})/(2a_{\mathcal C})$, $(a_{\mathcal C},b_{\mathcal C})=(1,1),(2,1),(2,-1)$. The three $j$-invariants are the roots of
 \begin{equation}\label{eq:exH23}
  X^3+3491750X^2-5151296875X+12771880859375 .
 \end{equation}
@@ -1387,7 +1466,7 @@ One of them generates the cubic field $\Q(\alpha)$, $\alpha^3=\alpha+1$, and the
 \end{equation}
 has complex multiplication by the integers of $K$, and its discriminant has norm $-2^{72}3^{36}23^3$, so it has good reduction at every prime except possibly $2$, $3$ and $23$ (in fact it is bad only at primes above $2$ and $23$); the primes $2$ and $3$ split in $K$. Its three conjugates are the three lattices, each scaled by its period. Let $t=-x/y=-2\wp/\wp'$ and
 \begin{equation}\label{eq:extau}
- \tau_n=t^{(n)}(0)\in\Q(\alpha),\qquad\tau_n(c)=\text{the value of }\tau_n\text{ at the class }c .
+ \tau_n=t^{(n)}(0)\in\Q(\alpha),\qquad\tau_n(\mathcal C)=\text{the value of }\tau_n\text{ at the class }\mathcal C .
 \end{equation}
 For example $\tau_5=83877120\alpha^2+111144960\alpha+63452160$, of norm $2^{24}3^{12}\cdot5^3\cdot11\cdot17\cdot23$, with values $3.58\cdot10^8$ at the principal class and $(1.14\pm0.18i)\cdot10^5$ at the other two.
 
@@ -1395,16 +1474,16 @@ For example $\tau_5=83877120\alpha^2+111144960\alpha+63452160$, of norm $2^{24}3
 
 \emph{Size against the prime sum.} Average the sizes over the three classes:
 \begin{equation}\label{eq:exS23}
- S(n)=\frac13\sum_c\log\frac{|\tau_n(c)|^2}{n!},\qquad\mathrm{ramp}(n)=\sum_k\Lambda(k)\bigl(1-\chi_{23}(k)\bigr)\Bigl(\frac nk-1\Bigr)_{\!+}.
+ S(n)=\frac13\sum_{\mathcal C}\log\frac{|\tau_n(\mathcal C)|^2}{n!},\qquad\mathrm{ramp}(n)=\sum_k\Lambda(k)\bigl(1-\chi_{23}(k)\bigr)\Bigl(\frac nk-1\Bigr)_{\!+}.
 \end{equation}
-Here and below $n$ is odd and $n\ne3$, since $\tau_n=0$ otherwise. The poles of $t$ nearest to $0$ are at half the shortest period, so $S(n)=\log n!-\frac2h\sum_c n\log(|\omega_c|/2)+O(1)$, with $h=3$ the class number and $\omega_c$ the shortest period of the $c$-th lattice. The periods are given by $\Delta=(2\pi)^{12}\eta(\tau_c)^{24}\omega_c^{-12}$, with $\eta$ the Dedekind eta function, and Kronecker's limit formula \cite{siegelTata}, summed over the classes and combined with $\zeta_K=\zeta\cdot L(\cdot,\chi_d)$, in the form
+Here and below $n$ is odd and $n\ne3$, since $\tau_n=0$ otherwise. The poles of $t$ nearest to $0$ are at half the shortest period, so $S(n)=\log n!-\frac2h\sum_{\mathcal C} n\log(|\omega_{\mathcal C}|/2)+O(1)$, with $h=3$ the class number and $\omega_{\mathcal C}$ the shortest period of the lattice of $\mathcal C$. The periods are given by $\Delta=(2\pi)^{12}\eta(\tau_{\mathcal C})^{24}\omega_{\mathcal C}^{-12}$, with $\eta$ the Dedekind eta function, and Kronecker's limit formula \cite{siegelTata}, summed over the classes and combined with $\zeta_K=\zeta\cdot L(\cdot,\chi_d)$, in the form
 \begin{equation}\label{eq:exKron}
- \frac{L'}{L}(1,\chi_d)=\gamma-\log2-\tfrac12\log d-\frac2h\sum_c\log\Bigl(\sqrt{y_c}\,|\eta(\tau_c)|^2\Bigr),\qquad y_c=\im\tau_c,
+ \frac{L'}{L}(1,\chi_d)=\gamma-\log2-\tfrac12\log d-\frac2h\sum_{\mathcal C}\log\Bigl(\sqrt{y_{\mathcal C}}\,|\eta(\tau_{\mathcal C})|^2\Bigr),\qquad y_{\mathcal C}=\im\tau_{\mathcal C},
 \end{equation}
-(equivalent to the Chowla--Selberg formula of Section~\ref{sec:norm}; for $d=4$ it is \eqref{eq:exL4}) expresses the average of $\log|\eta(\tau_c)|^2$ through $\frac{L'}L(1,\chi_d)$. The result is
+(equivalent to the Chowla--Selberg formula of Section~\ref{sec:norm}; for $d=4$ it is \eqref{eq:exL4}) expresses the average of $\log|\eta(\tau_{\mathcal C})|^2$ through $\frac{L'}L(1,\chi_d)$. The result is
 \begin{gather}
  S(n)-\mathrm{ramp}(n)=n\,E+o(n),\label{eq:exmatch23}\\
- E=\log2-2\log\pi+\tfrac12\log23+\frac13\sum_c\log y_c+\frac1{18}\log|\mathrm N\Delta|=5.8763\ldots,\label{eq:exE}
+ E=\log2-2\log\pi+\tfrac12\log23+\frac13\sum_{\mathcal C}\log y_{\mathcal C}+\frac1{18}\log|\mathrm N\Delta|=5.8763\ldots,\label{eq:exE}
 \end{gather}
 where $|\mathrm N\Delta|=2^{72}3^{36}23^3$. Again the constant $\frac{L'}L(1,\chi_{23})-\gamma-1=-1.99934$ has cancelled, and $E$ is an elementary constant fixed by the scale of the model.
 \begin{center}\small
@@ -1423,19 +1502,19 @@ $121$ & $1046.62$ & $339.48$ & $711.04$ & $-3.90$\\
 So the periods of the three lattices, averaged over the classes, reproduce the constant of the sum over the primes inert in $\Q(\sqrt{-23})$. This is Step~\hyperref[step:7]{7} with a class number larger than one.
 
 \subsection*{A.4. Class sums and a chain of lifts}
-A \emph{form} is now a function on the three classes $c\in\Z/3$ with polynomial values. The \emph{lift of order $n$} is the class sum with the matrix
+A \emph{form} is now a function on the three classes $\mathcal C\in\Z/3$ with polynomial values. The \emph{lift of order $n$} is the class sum with the matrix
 \begin{equation}\label{eq:exM}
- M_n=\Bigl(\tfrac12\,\tau_n(c-b)\Bigr)_{c,b\in\Z/3},
+ M_n=\Bigl(\tfrac12\,\tau_n(\mathcal C-\mathcal B)\Bigr)_{\mathcal C,\mathcal B\in\Z/3},
 \end{equation}
-where $\frac12=1/|\mathrm{Aut}|$ (the units $\pm1$) and $c-b$ is the class of the lattice of maps from the lattice $b$ to the lattice $c$. Take nine source forms $\varphi_{b,i}$, $b\in\Z/3$, $i\in\{0,1,2\}$: the form supported at the class $b$ with value $w^{2i}$. The first lift differentiates $t$ against the source polynomial and keeps the degrees $n_1\in\{25,27,29\}$:
+where $\frac12=1/|\mathrm{Aut}|$ (the units $\pm1$) and $\mathcal C-\mathcal B$ is the class of the lattice of maps from the lattice of $\mathcal B$ to the lattice of $\mathcal C$. Take nine source forms $\varphi_{\mathcal B,i}$, $\mathcal B\in\Z/3$, $i\in\{0,1,2\}$: the form supported at the class $\mathcal B$ with value $w^{2i}$. The first lift differentiates $t$ against the source polynomial and keeps the degrees $n_1\in\{25,27,29\}$:
 \begin{equation}\label{eq:exlift1}
- v^{(1)}_{b,i}(c)(z_1)=\frac12\sum_{n_1}\tau_{n_1+2i}(c-b)\,\frac{z_1^{n_1}}{n_1!}.
+ v^{(1)}_{\mathcal B,i}(\mathcal C)(z_1)=\frac12\sum_{n_1}\tau_{n_1+2i}(\mathcal C-\mathcal B)\,\frac{z_1^{n_1}}{n_1!}.
 \end{equation}
 Each further lift brings a new variable $z_l$ and keeps the degrees $n_l\in\{25,27\}$:
 \begin{equation}\label{eq:exliftm}
- v^{(m)}_{b,i}(c)(z_1,\dots,z_m)=\sum_{c_1,\dots,c_{m-1}}\ \sum_{n_1,\dots,n_m}\frac{\tau_{n_1+2i}(c_1-b)}2\prod_{l=2}^m\frac{\tau_{n_l}(c_l-c_{l-1})}2\ \prod_{l=1}^m\frac{z_l^{n_l}}{n_l!},\qquad c_m=c .
+ v^{(m)}_{\mathcal B,i}(\mathcal C)(z_1,\dots,z_m)=\sum_{\mathcal C_1,\dots,\mathcal C_{m-1}}\ \sum_{n_1,\dots,n_m}\frac{\tau_{n_1+2i}(\mathcal C_1-\mathcal B)}2\prod_{l=2}^m\frac{\tau_{n_l}(\mathcal C_l-\mathcal C_{l-1})}2\ \prod_{l=1}^m\frac{z_l^{n_l}}{n_l!},\qquad \mathcal C_m=\mathcal C .
 \end{equation}
-So every coordinate of $v^{(m)}$ is a finite sum, over chains of classes $b\to c_1\to\cdots\to c_m$, of products of CM derivatives, as in Section~\ref{sec:det}. The inner product is $\langle v,w\rangle=\sum_c\frac12\langle v(c),w(c)\rangle$ with the Gaussian norm, and $H_m$ is the $9\times9$ Gram determinant of the $v^{(m)}_{b,i}$. The matrices $M_n$ are circulant, so they commute with each other and with their adjoints. Put
+So every coordinate of $v^{(m)}$ is a finite sum, over chains of classes $\mathcal B\to\mathcal C_1\to\cdots\to\mathcal C_m$, of products of CM derivatives, as in Section~\ref{sec:det}. The inner product is $\langle v,w\rangle=\sum_{\mathcal C}\frac12\langle v(\mathcal C),w(\mathcal C)\rangle$ with the Gaussian norm, and $H_m$ is the $9\times9$ Gram determinant of the $v^{(m)}_{\mathcal B,i}$. The matrices $M_n$ are circulant, so they commute with each other and with their adjoints. Put
 \begin{equation}\label{eq:exQ}
  \Pi=\frac{M_{25}^*M_{25}}{25!}+\frac{M_{27}^*M_{27}}{27!}.
 \end{equation}
@@ -1468,7 +1547,116 @@ The guaranteed exponents come from the entries as in \eqref{eq:exguar}, less the
 \item \emph{What the model does not show.} At these small orders the scale term $nE$ of \eqref{eq:exmatch23} dominates, and the class sums are governed by the principal class, where $\tau_n$ is far larger, not by the average over the classes. So the inert primes account for a small part of $\log H_m$ here. The matching of main terms needs large orders, as in A.1 and A.3, and the proof's normalizations.
 \end{itemize}
 
-\subsection*{A.5. How the proof deals with the cofactor}
+\subsection*{A.5. Rank two: a lattice of maps}
+In A.4 every lattice has rank one. In the proof the ranks grow along the chain, and a lift from lattices of rank $l$ to lattices of rank $l'>l$ is a sum over the lattice $\mathrm{Hom}(L,L')$ of maps (Section~\ref{sec:det}). The smallest case is a lift from rank one to rank two, and for $K=\Q(\sqrt{-23})$ it can be computed with the numbers of A.3. Write $L_{\mathcal C}$ for the lattice of the class $\mathcal C\in\Z/3$ and $t_{\mathcal C}$ for the function $t$ of A.3 on it, so that $t_{\mathcal C}^{(n)}(0)=\tau_n(\mathcal C)$.
+
+\emph{Lattices of rank two.} The orthogonal sums $L_{\mathcal C_1}\oplus L_{\mathcal C_2}$, one for each unordered pair $\{\mathcal C_1,\mathcal C_2\}$, are six lattices of rank two. Their automorphisms (the $\cO_K$-linear maps onto themselves that preserve lengths) are the signs $\pm1$ on each summand, together with the exchange of the summands when $\mathcal C_1=\mathcal C_2$, so $|\mathrm{Aut}|$ is $4$ or $8$. They are not all the unimodular lattices of rank two (there are nine classes, see A.6); this model uses only them.
+
+\emph{The lattice of maps.} A map from $L_{\mathcal B}$ into $L_{\mathcal C_1}\oplus L_{\mathcal C_2}$ is a pair of maps, one into each summand, so
+\begin{equation}\label{eq:exHom2}
+ \mathrm{Hom}\bigl(L_{\mathcal B},L_{\mathcal C_1}\oplus L_{\mathcal C_2}\bigr)=\mathrm{Hom}(L_{\mathcal B},L_{\mathcal C_1})\oplus\mathrm{Hom}(L_{\mathcal B},L_{\mathcal C_2}),
+\end{equation}
+a lattice of rank two: the sum of two lattices of rank one, in the classes $\mathcal C_1-\mathcal B$ and $\mathcal C_2-\mathcal B$ (as in A.4). It has one variable for each summand, and in this model we attach to it the product
+\begin{equation}\label{eq:exprod2}
+ t_{\mathcal C_1-\mathcal B}(z_1)\,t_{\mathcal C_2-\mathcal B}(z_2),
+\end{equation}
+whose mixed derivatives at $0$ are the products $\tau_{n_1}(\mathcal C_1-\mathcal B)\,\tau_{n_2}(\mathcal C_2-\mathcal B)$ of two CM derivatives. (This is a choice: the lattice of maps determines its class, not a particular function on it.) It imitates the smallest case of the factorization stated in Section~\ref{sec:det}: the function of a lattice of maps is a product of functions of one variable, evaluated at linear forms (here simply $z_1$ and $z_2$).
+
+\emph{The lift.} Take the nine source forms $\varphi_{\mathcal B,i}$ of A.4. We let the source polynomial $w^{2i}$ act as the operator $(\partial_1+\partial_2)^{2i}$ (in rank one, as $\partial^{2i}$, which shifts the index by $2i$ in \eqref{eq:exlift1}), and the lift keeps the degrees $n_1,n_2\in\{25,27,29\}$:
+\begin{equation}\label{eq:exlift2}
+ v_{\mathcal B,i}(\mathcal C_1\oplus\mathcal C_2)(z_1,z_2)=\frac12\sum_{n_1,n_2}\ \sum_{j=0}^{2i}\binom{2i}j\,\tau_{n_1+j}(\mathcal C_1-\mathcal B)\,\tau_{n_2+2i-j}(\mathcal C_2-\mathcal B)\,\frac{z_1^{n_1}z_2^{n_2}}{n_1!\,n_2!}.
+\end{equation}
+The inner product is $\langle v,w\rangle=\sum\frac1{|\mathrm{Aut}|}\langle v(L'),w(L')\rangle$ over the six lattices $L'$, with the Gaussian norm in two variables, $\|z_1^{n_1}z_2^{n_2}\|^2=n_1!\,n_2!$, and $H$ is the $9\times9$ Gram determinant of the $v_{\mathcal B,i}$. It is a positive rational number. The cyclic shift of the classes replaces each $\tau_n(\mathcal C)$ by $\tau_n(\mathcal C+\mathcal D)$ for a fixed $\mathcal D$, so it shifts the source class $\mathcal B$ of every vector, in opposite directions in the two factors of $\langle v,w\rangle$; a cyclic permutation of three vectors has determinant $1$, so $H$ is unchanged. Complex conjugation transposes the Gram matrix. The $\tau_n$ are algebraic integers (their recursion from \eqref{eq:excurve} has integral coefficients), the coordinates have the extra denominator $2$, and the weights $1/(|\mathrm{Aut}|\,n_1!\,n_2!)$ of the inner product have denominators dividing $8\,(29!)^2$; so $4^9(8\,(29!)^2)^9H$ is an integer, and it was determined by interval arithmetic, with an error below $10^{-1400}$. The table compares it with the chain of two lifts of A.4, which also produces vectors of two variables from the same source forms (there the degrees of $z_2$ are $25$ and $27$ only).
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & rank two, one lift (A.5) & rank one, two lifts (A.4)\\
+\midrule
+number of vectors & $9$ & $9$\\
+dimension of the space they lie in & $45$ & $18$\\
+$\log H$ & $5077.76$ & $4872.23$\\
+Hadamard bound & $5314.65$ & $5102.23$\\
+$v_5(H)$: actual (guaranteed) & $84\ (72)$ & $84\ (78)$\\
+$v_7(H)$ & $60\ (54)$ & $71\ (57)$\\
+$v_{11}(H)$ & $37\ (36)$ & $36\ (36)$\\
+$v_{17}(H)$, $v_{19}(H)$ & $18\ (18)$ & $18\ (18)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The dimension $45$ counts the polynomials of the given degrees at the six lattices, symmetric in $z_1,z_2$ at the three lattices $L_{\mathcal C}\oplus L_{\mathcal C}$. These values are not invariant under the automorphisms: all degrees are odd, so the sign $-1$ on one summand changes the value into its negative (as $-1$ does in rank one in A.4). They are vectors in a space of polynomials, used only through the inner product, not forms on the six lattices; A.6 gives a model whose values are invariant. The guaranteed exponents are those forced by the entries, through the Cauchy--Binet formula and an assignment as in \eqref{eq:exguar}, less the exponents of $p$ in the factorials of the Gaussian weights.
+\begin{itemize}[leftmargin=2em]
+\item \emph{A sum of maps, against a composite of maps.} In the chain of A.4 a coordinate of the second lift is $\sum_{\mathcal C_1}\tau_{n_1}(\mathcal C_1-\mathcal B)\tau_{n_2}(\mathcal C-\mathcal C_1)$: a sum over an intermediate class, an entry of a product of two matrices. Here it is $\tau_{n_1}(\mathcal C_1-\mathcal B)\tau_{n_2}(\mathcal C_2-\mathcal B)$: two maps out of the same lattice, with no sum. In both cases each summand is a product of two CM derivatives, and for $i=0$ its guaranteed divisibility by an inert prime $p$ is $e_p(n_1)+e_p(n_2)$, with $e_p(n)=\lfloor np/(p^2-1)\rfloor$ (for $i>0$ the orders are shifted by $j$ and $2i-j$). The proof uses both: lifts that raise the rank, composed along a chain.
+\item \emph{One rounding for each variable.} Splitting an order $n=n_1+n_2$ between two variables loses at most one unit in total against $e_p(n)$, since $\lfloor x+y\rfloor-\lfloor x\rfloor-\lfloor y\rfloor$ is $0$ or $1$. For $n_1=n_2=25$, at $p=5$ nothing is lost ($e_5(25)+e_5(25)=10=e_5(50)$), and at $p=7$ one unit is ($6$ against $e_7(50)=7$). (For $\tau_{25}$ alone the bound is attained: its norm from $\Q(\alpha)$ contains exactly $5^{15}=5^{3e_5(25)}$.)
+\item \emph{What the model does not show.} Lattices of rank two that are not orthogonal sums, whose lattices of maps are not orthogonal sums of lattices of rank one (A.6); linear forms that mix the variables, which in the proof mix the embeddings $\tau$ and produce the partner coupling \eqref{eq:coupling}; and, as in A.4, the matching of main terms, which needs large orders. Here too the principal class dominates, and the inert primes below $2000$ account for only $449$ of the $5078$ in $\log H$.
+\end{itemize}
+
+\subsection*{A.6. Rank two: all classes}
+A.5 uses six lattices of rank two. This section uses all of them, with a lift whose values are invariant under the automorphisms. To treat every class in the same way we replace the function $t$ by Gaussian sums, as in the definition of the Gaussian norm. We evaluate these sums numerically and give them no algebraic or integral normalization: the model shows the geometry of the lattices, not divisibility.
+
+\emph{The nine classes.} Take for $L_{\mathcal C}$ an ideal $\mathfrak c$ in the class $\mathcal C$ of A.3, normalized by the squared length $|x|^2=\mathrm N(x)/\mathrm N(\mathfrak c)$: $\mathfrak c=\cO_K$, $(2,\omega-1)$, $(2,\omega)$ for $\mathcal C=0,1,2$, where $\omega=(1+\sqrt{-23})/2$. These are the unimodular lattices of rank one over $\cO_K$. The unimodular lattices of rank two (the genus of $\cO_K^2$ with $h(x,y)=\bar x_1y_1+\bar x_2y_2$) fall into nine classes \status{computed}: the six orthogonal sums $L_{\mathcal C_1}\oplus L_{\mathcal C_2}$ of A.5, and three lattices $N_0,N_1,N_2$ with $|\mathrm{Aut}|=12$. As a check, $\sum1/|\mathrm{Aut}|=\frac38+\frac34+\frac3{12}=\frac{11}8$, the value of the mass formula \cite{GHY}. The lattice $N_0$ is $\cO_K^2$ with the form
+\begin{equation}\label{eq:exN0}
+ h(x,y)=\bar x^{\,t}\begin{pmatrix}3&1+\omega\\1+\bar\omega&3\end{pmatrix}y,\qquad 9-\mathrm N(1+\omega)=1,
+\end{equation}
+and $N_1$, $N_2$ are given below. The $N_S$ are not orthogonal sums: an orthogonal summand of a unimodular lattice is unimodular, so it would be one of the $L_{\mathcal C}$, and the six orthogonal sums are already different classes. As modules over $\cO_K$, $L_{\mathcal C_1}\oplus L_{\mathcal C_2}\cong\cO_K\oplus\mathfrak c_1\mathfrak c_2$ and $N_S\cong\cO_K\oplus\mathfrak s$ with $\mathfrak s$ in the class $S$ (the Steinitz class). Each $N_S$ contains an orthogonal sum $A_1\oplus A_2$ of two lattices of rank one with index $4$; for $N_0$ these are $L_{1}$ and $L_{2}$ with the squared length doubled.
+
+\emph{Lattices of maps.} A map from $L_{\mathcal B}$ into $L'$ is multiplication by an element $\xi$ of $L'\otimes K$ with $\mathfrak b\,\xi\subset L'$, so
+\begin{equation}\label{eq:exHomb}
+ \mathrm{Hom}(L_{\mathcal B},L')=\mathfrak b^{-1}L',\qquad|f|^2=\mathrm N(\mathfrak b)\,h(\xi,\xi)\quad(f=\text{multiplication by }\xi).
+\end{equation}
+It is again unimodular, and the nine classes are permuted \status{computed}:
+\begin{equation}\label{eq:exHomrule}
+ \mathrm{Hom}\bigl(L_{\mathcal B},L_{\mathcal C_1}\oplus L_{\mathcal C_2}\bigr)\cong L_{\mathcal C_1-\mathcal B}\oplus L_{\mathcal C_2-\mathcal B},\qquad\mathrm{Hom}(L_{\mathcal B},N_S)\cong N_{S+\mathcal B}.
+\end{equation}
+The first is \eqref{eq:exHom2}; the second agrees with the Steinitz classes, since $\mathfrak b^{-1}(\cO_K\oplus\mathfrak s)\cong\cO_K\oplus\mathfrak b^{-2}\mathfrak s$ and $-2\mathcal B=\mathcal B$ in $\Z/3$. We define $N_1$, $N_2$ by $N_S=\mathrm{Hom}(L_S,N_0)$. So the lattice of maps into a non-split lattice is again non-split.
+
+\emph{The lift.} Choose orthonormal coordinates $z=(z_1,z_2)$ on $L'\otimes_{\cO_K}\C$, and identify $L_{\mathcal B}\otimes\C$ with $\C$ by $x\mapsto x/\mathrm N(\mathfrak b)^{1/2}$. A map $f$, multiplication by $\xi$, then has the adjoint $f^*z=\mathrm N(\mathfrak b)^{1/2}h(\xi,z)$, a linear form in $z$. Take the source forms $\varphi_{\mathcal B,n}$, supported at the class $\mathcal B$ with value $w^n$, $n$ even (so that the value is invariant under the units $\pm1$), and put
+\begin{equation}\label{eq:exliftG}
+ v_{\mathcal B,n}(L')(z)=\frac12\sum_{f\in\mathrm{Hom}(L_{\mathcal B},L')}(f^*z)^n\,e^{-\pi|f|^2}.
+\end{equation}
+An automorphism $g$ of $L'$ permutes the maps, $f\mapsto g f$, so $v_{\mathcal B,n}(L')(gz)=v_{\mathcal B,n}(L')(z)$: unlike A.5, the values are invariant. They are read off from the theta function of the lattice of maps,
+\begin{equation}\label{eq:exTheta}
+ \Theta_{\mathcal B,L'}(z)=\sum_{f\in\mathrm{Hom}(L_{\mathcal B},L')}\exp\bigl(-\pi|f|^2+f^*z\bigr)=2\sum_{n\ \mathrm{even}}\frac{v_{\mathcal B,n}(L')(z)}{n!}.
+\end{equation}
+
+\emph{Products and cosets.} Write $\theta_{A}(w)=\sum_{a\in A}\exp(-\pi|a|^2+\bar aw)$ for a lattice or a translated lattice $A$ of rank one, with $a$ the coordinate along a unit vector. If $L'=L_{\mathcal C_1}\oplus L_{\mathcal C_2}$ and $z_1,z_2$ are the coordinates along the summands, then by \eqref{eq:exHom2}
+\begin{equation}\label{eq:exThetaprod}
+ \Theta_{\mathcal B,L'}(z)=\theta_{H_1}(z_1)\,\theta_{H_2}(z_2),\qquad H_k=\mathrm{Hom}(L_{\mathcal B},L_{\mathcal C_k})\subset\C,
+\end{equation}
+the product of A.5, with Gaussian sums in place of $t$. Here $H_k=(\mathrm N(\mathfrak b)/\mathrm N(\mathfrak c_k))^{1/2}\,\mathfrak b^{-1}\mathfrak c_k$ is the lattice of maps in the coordinate $z_k$; it is in the class $\mathcal C_k-\mathcal B$, but as a subset of $\C$ it is $\varepsilon L_{\mathcal C_k-\mathcal B}$ with $|\varepsilon|=1$, and then $\theta_{H_k}(w)=\theta_{L_{\mathcal C_k-\mathcal B}}(\bar\varepsilon w)$. The phase is not always $\pm1$: since $(2,\omega)^3=(\omega-2)$, for $\mathcal B=1$, $\mathcal C_k=2$ one finds $\varepsilon=(\omega-2)/(2\sqrt2)$. For $L'=N_S$ there is no such product. By \eqref{eq:exHomrule} it suffices to take $\mathcal B=0$ and $N=N_S$. Let $A_1\oplus A_2\subset N$ be an orthogonal sum of index $4$ as above, $e_1,e_2$ unit vectors along $A_1,A_2$, and $\ell_k(z)=h(e_k,z)$. Each coset of $A_1\oplus A_2$ in $N$ is $u_1+u_2+A_1\oplus A_2$ with $u_k\in A_k\otimes\Q$, and
+\begin{equation}\label{eq:excoset}
+ \Theta_{0,N}(z)=\sum_{u\in N/(A_1\oplus A_2)}\theta_{u_1+A_1}\bigl(\ell_1(z)\bigr)\,\theta_{u_2+A_2}\bigl(\ell_2(z)\bigr):
+\end{equation}
+four products of functions of one variable, evaluated at linear forms. In other orthonormal coordinates $z$, for instance those obtained from the basis of $N_0=\cO_K^2$ in \eqref{eq:exN0} by Gram--Schmidt, $\ell_1$ and $\ell_2$ mix $z_1$ and $z_2$. The proof obtains mixing linear forms in another way, from vectors that resolve the identity map as in \eqref{eq:thetaprod}. The lattice $N_0$ has such vectors (we use them only as an illustration, not to factor $\Theta_{0,N_0}$): its twelve vectors of squared length $3$, $\pm v_1,\dots,\pm v_6$, satisfy $\sum_{j=1}^6 v_j\,h(v_j,z)=9z$ \status{computed}, so $u_j=v_j/3$ resolve the identity. The six linear forms $u_j^*z$ have six different directions, so no choice of orthonormal coordinates makes them all coordinate functions.
+
+\emph{Sums over the genus.} The inner product is $\langle v,w\rangle=\sum_{L'}\frac1{|\mathrm{Aut}\,L'|}\langle v(L'),w(L')\rangle$ over the nine classes, with the Gaussian norm in two variables. A sum over all the classes of a genus is what the Siegel--Weil formula \cite{siegel,weil,KR,GQT} evaluates. Here, with $r_{L'}(k)$ the number of vectors of $L'$ with $h(x,x)=k$,
+\begin{equation}\label{eq:exSiegel}
+ \sum_{L'}\frac{r_{L'}(k)}{|\mathrm{Aut}\,L'|}=\frac32\Bigl(\sigma(k)-23\,\sigma\bigl(\tfrac k{23}\bigr)\Bigr)\qquad(k\ge1),
+\end{equation}
+where $\sigma$ is the sum of divisors and $\sigma(k/23)=0$ unless $23\mid k$: the weighted sum of the nine theta series is $\frac{11}8$ times the Eisenstein series of weight $2$ for $\Gamma_0(23)$, $\bigl(23E_2(23\tau)-E_2(\tau)\bigr)/22$. A direct proof: each theta series is a modular form of weight $2$ for $\Gamma_0(23)$ (the trace form has determinant $23^2$ and level $23$), so by Sturm's bound \cite{sturm} it suffices that the two sides agree for $k\le4$: the constant terms are both the mass $\frac{11}8$, and the coefficients for $1\le k\le4$ agree \status{computed}. The sum over the six orthogonal sums alone gives $\frac72$ instead of $\frac92$ at $k=2$. Since $\mathrm{Hom}(L_{\mathcal B},\cdot)$ permutes the nine classes and preserves $|\mathrm{Aut}|$, the pairing of $v_{\mathcal B,0}$ with the form equal to $1$ at every class is the same for the three $\mathcal B$:
+\begin{equation}\label{eq:exconst}
+ \langle v_{\mathcal B,0},1\rangle=\frac12\Bigl(\frac{11}8+\frac32\sum_{k\ge1}\bigl(\sigma(k)-23\,\sigma(\tfrac k{23})\bigr)e^{-\pi k}\Bigr).
+\end{equation}
+
+\emph{Gram determinants.} Vectors of different degrees $n$ are orthogonal, so for each even $n$ the three vectors $v_{\mathcal B,n}$ give a $3\times3$ Gram determinant $H_n$. Replacing $\mathcal B$ by $\mathcal B+\mathcal D$ permutes the lattices of maps by \eqref{eq:exHomrule}, so $|\langle v_{\mathcal B,n},v_{\mathcal B',n}\rangle|$ depends only on $\mathcal B'-\mathcal B$ (the inner products themselves change by a factor of absolute value $1$, from the choice of the ideals $\mathfrak b$). The dimension is that of the invariant polynomials of degree $n$, summed over the nine classes \status{computed}.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$n$ & $0$ & $2$ & $4$ & $6$ & $8$ & $10$ & $12$\\
+\midrule
+dimension of the space & $9$ & $12$ & $18$ & $24$ & $30$ & $33$ & $42$\\
+$\log H_n$ & $-13.06$ & $-17.46$ & $-10.13$ & $0.12$ & $13.35$ & $31.19$ & $49.35$\\
+Hadamard bound & $-2.88$ & $-17.38$ & $-9.71$ & $1.13$ & $15.04$ & $32.17$ & $49.82$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $n=0$ the zero map contributes $\frac12$ to every value, so the three vectors are nearly parallel and $\log H_0$ lies far below Hadamard's bound. For $n\ge2$ the zero map contributes nothing, and the bound exceeds $\log H_n$ by less than $1.7$.
+\begin{itemize}[leftmargin=2em]
+\item \emph{Against A.5.} Both lifts start from the three classes of rank one, and in both the lattice of maps into an orthogonal sum gives a product of functions of one variable, \eqref{eq:exprod2} and \eqref{eq:exThetaprod}. Here the values are invariant and all nine classes occur. Three of them are not orthogonal sums, and for these the sum over the lattice of maps is a sum of four products, over cosets, at linear forms \eqref{eq:excoset}.
+\item \emph{Why all classes.} The class sum runs over a whole genus, as in the proof, and only then does the formula \eqref{eq:exSiegel} hold; with the six orthogonal sums alone it fails.
+\item \emph{What the model does not show.} The values are evaluated numerically and have no integral normalization, so there is no factorization into primes and no divisibility: that is shown only by the models with the function $t$, A.3--A.5, and only for orthogonal sums. The cosets in \eqref{eq:excoset} are a feature of this small example; the proof resolves the identity as in \eqref{eq:thetaprod} and controls the couplings \eqref{eq:coupling}. The matching of main terms, as in A.4, needs large orders.
+\end{itemize}
+
+\subsection*{A.7. How the proof deals with the cofactor}
 In A.1 and A.2 the numbers factor as (inert primes) $\times$ (cofactor), and the cofactor is about half of the logarithm. That the cofactor is a nonzero integer gives only that it is at least $1$, far from the lower bound that would balance the size. The proof does not try to bound a single cofactor. It proceeds as follows (Sections~\ref{sec:abc} and~\ref{sec:sqrt}).
 \begin{itemize}[leftmargin=2em]
 \item It measures vectors in the Gaussian norm, so that the size of a vector and twice its divisibility have the same main terms, as in \eqref{eq:exmatch} and \eqref{eq:exmatch23}. What is left per vector, after the guaranteed divisibility is divided out, is an amount $h$: enormous, and not computed.
@@ -1478,6 +1666,7 @@ In A.1 and A.2 the numbers factor as (inert primes) $\times$ (cofactor), and the
 \end{itemize}
 
 \begin{thebibliography}{99}\small
+\bibitem{axiom} Axiom Math, The extended Riemann hypothesis for Dedekind zeta functions of totally real fields, report, Hexagon 2611.01389v1, 2026, \url{https://hexagonmath.org/2611.01389v1}.
 \bibitem{alpoge} L.~Alp\"oge, announcement of a Lean proof of RH and Dirichlet GRH, 20 November 2026, \url{https://alpo.ge/remark.pdf}.
 \bibitem{behrend} F.~A.~Behrend, On sets of integers which contain no three terms in arithmetical progression, Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.\ 32 (1946), 331--332.
 \bibitem{borel} A.~Borel, Some finiteness properties of adele groups over number fields, Publ.\ Math.\ IH\'ES 16 (1963), 5--30.
@@ -1497,6 +1686,7 @@ In A.1 and A.2 the numbers factor as (inert primes) $\times$ (cofactor), and the
 \bibitem{kudla} S.~S.~Kudla, Seesaw dual reductive pairs, in \emph{Automorphic Forms of Several Variables} (Katata, 1983), Progr.\ Math.\ 46, Birkh\"auser, 1984, 244--268.
 \bibitem{rallis} S.~Rallis, Injectivity properties of liftings associated to Weil representations, Compositio Math.\ 52 (1984), 139--169.
 \bibitem{siegelTata} C.~L.~Siegel, \emph{Lectures on Advanced Analytic Number Theory}, Tata Institute Lectures on Mathematics 23, Bombay, 1961 (Chapter~I, \S1, Theorem~1).
+\bibitem{sturm} J.~Sturm, On the congruence of modular forms, in \emph{Number Theory} (New York, 1984--1985), Lecture Notes in Math.\ 1240, Springer, 1987, 275--280.
 \bibitem{siegel} C.~L.~Siegel, \"Uber die analytische Theorie der quadratischen Formen, Ann.\ of Math.\ 36 (1935), 527--606.
 \bibitem{weil} A.~Weil, Sur la formule de Siegel dans la th\'eorie des groupes classiques, Acta Math.\ 113 (1965), 1--87.
 \bibitem{landau} E.~Landau, \"Uber einen Satz von Tschebyschef, Math.\ Ann.\ 61 (1905), 527--550.
@@ -1512,6 +1702,8 @@ In A.1 and A.2 the numbers factor as (inert primes) $\times$ (cofactor), and the
 \bibitem{shin} S.~W.~Shin, Galois representations arising from some compact Shimura varieties, Ann.\ of Math.\ 173 (2011), 1645--1741.
 \bibitem{CH} G.~Chenevier, M.~Harris, Construction of automorphic Galois representations, II, Camb.\ J.\ Math.\ 1 (2013), 53--73.
 \bibitem{TW} R.~Taylor, A.~Wiles, Ring-theoretic properties of certain Hecke algebras, Ann.\ of Math.\ 141 (1995), 553--572.
+\bibitem{pratt} K.~Pratt, GRH from A, B, C, note, 4 December 2026, \url{https://mathdept.byu.edu/~kpratt/grh_from_abc_high_level_overview.pdf}.
+\bibitem{sawin} W.~Sawin, comments in an online discussion of \cite{pratt}, December 2026.
 \bibitem{hida} H.~Hida, Congruence of cusp forms and special values of their zeta functions, Invent.\ Math.\ 63 (1981), 225--261.
 \bibitem{rubin} K.~Rubin, \emph{Euler Systems}, Ann.\ of Math.\ Stud.\ 147, Princeton Univ.\ Press, 2000.
 \bibitem{CoatesSinnott} J.~Coates, W.~Sinnott, An analogue of Stickelberger's theorem for the higher $K$-groups, Invent.\ Math.\ 24 (1974), 149--161.
