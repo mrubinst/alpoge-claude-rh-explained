@@ -5,7 +5,7 @@ the language of classical analytic number theory. Both are works in progress.
 
 ## An outline of the shortened proof of the Riemann Hypothesis
 
-**Version 1.5.13, 27 November 2026; revised 11 December 2026**
+**Version 1.5.14, 27 November 2026; revised 11 December 2026**
 
 - [rh-outline.pdf](rh-outline.pdf) (57 pages)
 - [rh-outline.tex](rh-outline.tex) (LaTeX source; a single self-contained file, compile with pdflatex three times)
