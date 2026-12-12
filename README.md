@@ -5,9 +5,9 @@ the language of classical analytic number theory. Both are works in progress.
 
 ## An outline of the shortened proof of the Riemann Hypothesis
 
-**Version 1.5.14, 27 November 2026; revised 11 December 2026**
+**Version 1.5.15, 27 November 2026; revised 11 December 2026**
 
-- [rh-outline.pdf](rh-outline.pdf) (57 pages)
+- [rh-outline.pdf](rh-outline.pdf) (61 pages)
 - [rh-outline.tex](rh-outline.tex) (LaTeX source; a single self-contained file, compile with pdflatex three times)
 
 A study guide, in fifteen steps, to the shortened Lean proof of the Riemann hypothesis and of the generalized
@@ -17,7 +17,16 @@ hypothesis to a one-sided bound for a sum over the primes inert in an imaginary 
 are proved in the paper and the fourth, a zero-density estimate, is outlined. Steps 5-10 explain the mechanism
 and deduce that bound from three theorems, A, B and C, of the Lean development; the deduction is proved in the
 paper. The three theorems themselves are stated and their proofs are outlined (Steps 11-14), but they are not
-proved there: they rest on the formal proof. An appendix works small numerical examples, including lifts to lattices of rank two over Q(√−23).
+proved there: they rest on the formal proof. An appendix works small numerical examples, including lifts to lattices of rank two over Q(√−23). Version 1.5.15 names the tools that the proof of Theorem C actually uses, with a before/after table (pages 6–7).
+
+Earlier versions:
+
+- Version 1.5.14 (11 December 2026): [pdf](outline_versions/rh-outline-v1.5.14.pdf), [tex](outline_versions/rh-outline-v1.5.14.tex)
+- Version 1.5.13 (11 December 2026): [pdf](outline_versions/rh-outline-v1.5.13.pdf), [tex](outline_versions/rh-outline-v1.5.13.tex)
+- Version 1.5.7 (29 November 2026): [pdf](outline_versions/rh-outline-v1.5.7.pdf), [tex](outline_versions/rh-outline-v1.5.7.tex)
+- Version 1.5.6 (29 November 2026): [pdf](outline_versions/rh-outline-v1.5.6.pdf), [tex](outline_versions/rh-outline-v1.5.6.tex)
+- Version 1.5.1 (27 November 2026): [pdf](outline_versions/rh-outline-v1.5.1.pdf), [tex](outline_versions/rh-outline-v1.5.1.tex)
+- Version 1.5 (27 November 2026): [pdf](outline_versions/rh-outline-v1.5.pdf), [tex](outline_versions/rh-outline-v1.5.tex)
 
 ## The Alpöge–Claude proof of the Riemann hypothesis explained for the Riemann zeta function
 
