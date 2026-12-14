@@ -1,0 +1,583 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.8in,top=0.8in,bottom=0.8in,headheight=16pt,headsep=14pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,newpxtext,newpxmath,microtype,booktabs,tabularx,fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=sea,citecolor=black]{hyperref}
+\usepackage[most]{tcolorbox}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{sea}{HTML}{00665E}
+\definecolor{mist}{HTML}{EAF5F2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{sea}\seriesname}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}\chapternamehere}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}\footname}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\chapternamehere}{}
+\makeatletter\def\gp@setlabel#1 #2\@nil{\def\@currentlabel{#1}}
+\newif\ifgpfirst
+\newcommand{\pagehead}[2]{\ifgpfirst\global\gpfirstfalse\else\clearpage\fi\renewcommand{\chapternamehere}{#1}\gp@setlabel#1\@nil\phantomsection\pdfbookmark[1]{#2}{part\thepage}{\raggedright\color{ink}\LARGE\bfseries #2\par}\vspace{2pt}}\makeatother
+\newcommand{\topic}[1]{\par\smallskip{\color{sea}\bfseries\large #1}\par\nopagebreak}
+\newcommand{\key}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newtcolorbox{keybox}{breakable,enhanced,colback=mist,colframe=mist,boxrule=0pt,arc=0pt,left=9pt,right=9pt,top=9pt,bottom=9pt,before skip=4pt,after skip=4pt,parbox=false,fontupper=\color{ink}}
+\newcommand{\eg}{\textcolor{sea}{\textbf{Example.}}\ }
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\OO}{\mathcal O}
+\newcommand{\e}{\mathbf e}\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\refnote}[1]{\par\vfill{\footnotesize\color{sea}\sffamily #1\par}}
+\newcommand{\seriesname}{THE OPENAI PROOF OF RH \quad / \quad A READING GUIDE}
+\newcommand{\footname}{Counting primes by congruences}
+\hypersetup{pdftitle={A guide to reading the OpenAI proof of the Riemann Hypothesis},pdfauthor={Claude Fable 5.2, Codex Astra 6.3, Gemini Neon, at the behest of Michael O. Rubinstein}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries A guide to reading the OpenAI proof\\[2pt] of the Riemann Hypothesis\par}
+\vspace{6pt}
+{\large Claude Fable 5.2, Codex Astra 6.3, Gemini Neon\par}
+\vspace{1pt}
+{\small at the behest of Michael O.~Rubinstein\par}
+\vspace{4pt}
+{\small Version 1, 12 December 2026\par}
+\end{center}
+\vspace{2pt}
+{\small\itshape A first attempt to distill the ideas in the latest proof of the Riemann Hypothesis, by OpenAI. Work in progress.\par}
+{\small The latest version of this guide is at \url{https://www.math.uwaterloo.ca/~mrubinst/openai_erh/}.\par}
+\vspace{8pt}
+\gpfirsttrue
+\pagehead{01 \quad The whole proof}{The Riemann hypothesis from two bounds on tensors}\label{guide:1}
+\setlength{\parskip}{2.5pt}
+\begin{keybox}\textbf{How the proof works.} The model is Chebyshev's method \cite{Chebyshev}, which rests on the observation that a nonzero integer $n$ is at least as large as the product of the prime powers dividing it:
+\[
+ \textstyle\sum_p v_p(n)\log p\ \le\ \log|n|,
+\]
+where $v_p(n)$ counts the factors of $p$ in $n$. The proof replaces the integer by a tensor, but the five steps below can be followed with an integer in mind. Fix a large prime $q$ once and for all; its roles are explained after this box.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item \textbf{The count.} The \emph{logarithmic length} of an interval $(a,b]$ is $\log(b/a)$; for $(X,qX]$ it is $\log q$. By the prime number theorem \cite{Hadamard,dlVP} the primes in $(X,qX]$, each weighted by about $(\log p)/p$, add up to $\log q$ plus an error that tends to zero as $X\to\infty$. Suppose $\zeta$ has a zero in the critical strip off the line $\Re s=1/2$. By the symmetry of the functional equation \cite{Riemann} it then has a zero $\beta+i\gamma$ with $\beta>1/2$. Step \textbf{P} turns this zero into an \emph{excess of primes}: for arbitrarily large $X$ it finds, near $X$, a union of intervals of total logarithmic length $\log q$ containing more primes than the prime number theorem predicts. Their weighted sum is $\log q+\varepsilon$ instead of $\log q$. The zero's contribution to $\varepsilon$ has size about $X^{\beta-1}$; the proof keeps only the weaker bound that $\varepsilon$ is at least $X^{-1/2}$ times a small positive power of $X$ (page~\ref{guide:4}). This excess is tiny, but much larger than $X^{-1/2}$. Since these values of $X$ are supplied by step P, we call them the \emph{scales from P}.
+\item \textbf{Amplifying.} The excess must be multiplied before Chebyshev's inequality can see it. Take $m$, a power of $q$, a little below $\sqrt X$; the error terms in U, of order $m^2/X$, forbid a larger $m$. Then $m\varepsilon$ grows like a positive power of $X$. Why is each prime weighted by $(\log p)/p$ rather than $\log p$? Because divisibility and size are compared \emph{per unit of degree}, that is, per factor. Take the Vandermonde determinant of page~\ref{guide:3}: the product of the $d$ differences $y_j-y_i$ of many integers $y_i$ in $[0,H]$, a polynomial of degree $d$ in the $y_i$, with $d$ factors. Its size is at most $H^d$, so $\log H$ per factor. When there are many more integers than $p$, Fermat's congruence makes it divisible by $p$ about $d/p$ times, so $p$ contributes $(\log p)/p$ per factor. Dividing Chebyshev's inequality by $d$ therefore gives $\sum_p(\log p)/p\le\log H$. Now consider such an integer obeying two rules:\\
+\textbf{(i) multiplicity:} every prime $p$ near $X$ divides it about $m\,d/p$ times, contributing $m(\log p)/p$ per factor;\\
+\textbf{(ii) size:} it is at most $(q^{m+A})^d$, where $A$ grows slowly with $m$. Thus $H=q^{m+A}$: the part $q^m$ matches the main term $m\log q$, and $q^A$ is a small margin.\\
+Summing over the primes in the intervals from P, Chebyshev's inequality divided by $d$ gives $m(\log q+\varepsilon)\le(m+A)\log q$, that is $m\varepsilon\le A\log q$. Without an excess ($\varepsilon=0$) this is harmless. With the excess from P it fails once $X$ is large, since $m\varepsilon$ outgrows $A\log q$.
+\item \textbf{U: such an integer must be zero.} Chebyshev's inequality holds for every nonzero integer. At a large scale from P an integer obeying (i) and (ii) would violate it, so it must be zero.
+\item \textbf{L: here is a nonzero one.} At every large $X$, and without using any information about how primes are distributed, L builds a nonzero object obeying (i) and (ii). Think of a product of differences of integers $y_i$, like the Vandermonde determinant. Meeting rule (i) costs as much as the lower $m$ base-$q$ digits of the $y_i$ are worth; this is the cancellation of main terms in step~2. L uses the margin $q^A$ in rule (ii) to give each $y_i$ $A$ extra base-$q$ digits above these, which keep the $y_i$ distinct, so no difference vanishes. Here the integer model breaks down. For an actual integer the rounding errors in rule~(i) grow in proportion to $m$ and swamp the margin $q^A$ (page~\ref{guide:3}); this is why the proof replaces the integer by a tensor, where the margin survives.
+\item \textbf{The contradiction.} Take a large scale from P. L's object obeys (i) and (ii), so by U it is zero, yet by L it is not. Hence $\zeta$ has no zero off the line.
+\end{enumerate}
+In the actual proof a table of integer-valued functions is encoded as a tensor (page~\ref{guide:5}), and new columns, the \emph{outputs} $y$, are added to it. U applies a tensor version of Chebyshev's inequality to integer arrays built from the table and from powers of the outputs; the degree in the outputs plays the role of $d$. Rule (i) is certified by a \emph{multiplicity test} based on Fermat's congruence $x^p\equiv x\bmod p$ (page~\ref{guide:9}), and rule (ii) bounds $|y|$ slightly above $q^m$. Instead of forcing an array to vanish, the deficit forces the powers of the outputs to contribute almost nothing. Interpolation then shows that the \emph{gain} $G$ defined below, which measures how much the outputs add to a generalized log rank of the table, stays bounded. L, using the $A$ extra base-$q$ digits of each output, makes $G$ as large as we like.
+\end{keybox}
+
+\topic{Why a single prime $q$?}
+The counted primes $p$ are many and move with $X$; the prime $q$ is fixed once. It does three jobs, and they fit together. It sets the unit of the count: the intervals $(X,qX]$ have logarithmic length $\log q$, so their primes supply $\log q$ of divisibility per factor and per unit of multiplicity. It is the base for digits: one more base-$q$ digit multiplies a number's size by $q$, adding $\log q$ to its logarithm. These two values of $\log q$ are why the main terms cancel in step~2, leaving the contest between $m\varepsilon$ and $A\log q$. Finally, L must obtain the $m$-fold multiplicity from products of $m$ factors without losing its digits. For a general exponent, $m$th powers modulo $q$ merge distinct digits; squaring, for instance, merges $a$ and $-a$. When $m$ is a power of $q$, Fermat's congruence gives $a^m\equiv a\bmod q$ for every digit $a$, so every digit can still be read modulo $q$. Accordingly the proof measures nonvanishing modulo $q$, over the field $\F_q$. Reduction modulo $q$ can only lose (pages~\ref{guide:6} and~\ref{guide:8}), so whatever survives there is genuine. Any large fixed prime will do, since the prime number theorem gives the main term $\log q$ for every $q$.
+
+\topic{What is measured?}
+Make a table of integer-valued functions on a finite set $E$, with one row for each input $e$. Give each column its own vector space, with one standard basis vector for each distinct value in that column, and represent $e$ and each value in its row by these basis vectors. Form their tensor product by multiplying coordinates, one from each vector, in all possible combinations; for one row this is an array with a single $1$, at the position given by the row's values. Add these arrays over the rows. Since $e$ itself is one of the indices, different rows never overlap, so the resulting tensor $T$ has entries $0$ and $1$ and records which combinations of values occur together (page~\ref{guide:5}).
+
+With the fixed prime $q$, enlarge the table by adding columns for $n$ more integer-valued functions, the \emph{outputs}, and for the residues modulo $q$ of some auxiliary functions. The auxiliary functions are helpers, needed only modulo $q$: L uses them to read its digits, and their cost is covered by an allowance $B$ below. (From page~\ref{guide:6} on they are called \emph{low signals}.) Form the tensor $T^+$ of this larger table. Each new column supplies a new tensor index.
+
+Measure $T$ over the rationals by a function $H$. Measure $T^+$ over the field $\F_q$ by a function $J$, reading its entries $0$ and $1$ as elements of $\F_q$; we write $T^+\bmod q$ for this. Both generalize log rank. The two are chosen so that reduction modulo $q$ never gains: $J(T\bmod q)\le H(T)$ for every integer tensor $T$ (page~\ref{guide:6}). So any excess of $J(T^+\bmod q)$ over $H(T)$ must come from the new columns. This also divides the labour: U argues over $\Q$, where it can divide by integers, and reduces modulo $q$ only at the end, while L works modulo $q$, where base-$q$ digits can be read. Note the asymmetry: an auxiliary function enters only through its residue, whereas distinct values of an output keep distinct basis vectors even when they agree modulo $q$. For example, the output values $0$ and $q$ give two different indices. Deduct an allowance $B$ for the auxiliary residues (page~\ref{guide:6}). The quantity to bound is
+\begin{equation}
+  G=\frac{J(T^+\bmod q)-H(T)-B}{n} \qquad\text{(gain per output)}.
+\end{equation}
+In words, $G$ measures how much each output adds to the table beyond what the table already accounts for. We divide by $n$ because both U's bound and L's construction work output by output, so the total gain grows in proportion to $n$ and only the average can be compared.
+
+\topic{The three results and their use}
+\textbf{P. Prime excess (page~\ref{guide:4}).} A zero off the line gives intervals near arbitrarily large $X$, of total logarithmic length $\log q$ as for $(X,qX]$, on which a weighted prime sum exceeds its main term $\log q$, the value predicted by the prime number theorem, by at least $b/m$. Here $m$ is a power of $q$ a little below $\sqrt X$: L needs a power of $q$, and U needs room below $\sqrt X$ for its error terms. The number $b$ is a small positive power of $m$. The excess persists when all the intervals are dilated by a common factor in a range; U needs this because it applies the excess at many frequencies at once (page~\ref{guide:10}).
+
+\textbf{U. Upper bound (pages~\ref{guide:6}--\ref{guide:10}).} At the scales from P, consider every table whose outputs $y$ satisfy the size bound $|y|\le q^m e^{C\sqrt{\log m}}$, slightly above $q^m$, and which passes a multiplicity test; the constant $C$ is fixed by L (see the contradiction below). For all such tables $G\le B_0$, where $B_0$ may depend on $q$ and $C$ but not on $X$. The test lets us count each selected prime $m$ times for each output, so the prime sum of P becomes $m(\log q+b/m)=m\log q+b$. The size bound gives each output logarithmic size at most $m\log q+C\sqrt{\log m}$. Since $b$ is a power of $m$, the primes win by a surplus of about $b$. To turn this comparison into a bound on $G$, U forms integer arrays from the powers $y^k$ of each output, because Fermat's congruence acts on powers. Dwork's series gives an estimate for these arrays at each prime, and a product inequality combines the primes. The surplus then shows that the powers of $y$ add almost nothing to the gain (page~\ref{guide:9}), and interpolation turns this into a bound for $y$ itself (page~\ref{guide:10}).
+
+\textbf{L. Lower bound (page~\ref{guide:11}).} For the same $H,J$, L constructs, at every sufficiently large scale, tables meeting the size and multiplicity conditions. Once $C\ge\log q$ the factor $e^{C\sqrt{\log m}}$ is at least $q^{\sqrt{\log m}}$, so the size bound leaves room above $q^m$ for $A=\lfloor\sqrt{\log m}\rfloor$ extra base-$q$ digits, and L fills them: each output is $y=Y_0+q^mY_1$, with $m$ lower digits $Y_0$ and $A$ extra digits $Y_1$. Recording $y$ itself in $T$ would pay for its digits in $H(T)$. Instead L records pieces whose sum is $y$: three \emph{shares}, a carry, and integers $z_j$ that are products of $m$ factors, such as $q^jd^m$ for a digit $d$, so that each factor supplies one unit of multiplicity. Modulo $q$ such a product still shows the full digit, because $d^m\equiv d\bmod q$ when $m$ is a power of $q$. Reading $y$ against the pieces in $T^+\bmod q$ recovers one digit per place, which repays the cost of the pieces, while the extra digits $Y_1$ are never paid for in $H(T)$. So $G$ grows with $A$, independently of the distribution of primes.
+
+\textbf{Contradiction.} The measurements $H,J$ come from U's proof, and L works for any such pair. For this pair L fixes $C$ and the other constants of its construction. U then gives $B_0$. Choose a scale from P large enough that L gives $G\ge B_0+1$. U gives $G\le B_0$ for the very same table.
+
+\topic{Where determinants enter}
+A determinant illustrates Chebyshev's divisibility-versus-size argument (page~\ref{guide:3}). The proof itself uses Vandermonde matrices only to recover function values (page~\ref{guide:10}); its divisibility estimates concern integer tensors (pages~\ref{guide:8}--\ref{guide:9}).
+\refnote{OpenAI's manuscript \cite{OAI}: §1.2 (sketch of the ideas), §2 (outline of the proof of RH), Lemma 3.3 (prime excess), Definition 5.3 (tag test and admissibility), Theorems 5.5 and 5.6 (the arithmetic bound U and the geometric construction L) and §5.4 (the main theorem from the two bounds). All logarithms are natural.}
+
+\pagehead{02 \quad The main tools}{Where the number theory enters}\label{guide:2}
+\setlength{\parskip}{3.5pt}
+\key{The prime number theorem gives the main term. The explicit formula \cite{Riemann,vonMangoldt} detects a possible excess over it. The depth of the argument lies in turning a small excess into a restriction on every table that satisfies the size bound and passes the multiplicity test of page~\ref{guide:1}, then constructing such a table that violates the restriction.}
+
+\topic{What information about primes is needed?}
+The fixed prime $q$ determines the digit base. U forms integer arrays from the powers $z^k$ of an output $z$ (pages~\ref{guide:2}, \ref{guide:9} and~\ref{guide:10} write $z$ for an output, the $y$ of page~\ref{guide:1}). A variable prime $p$ need not divide their entries, but congruences between their rows lower their measurement at $p$ (page~\ref{guide:8}); measured by logarithms, $p$ contributes
+\begin{equation}
+       w(p)=\frac{p-1}{p^2}\log p
+\end{equation}
+for each factor of $z$ (so $k\,w(p)$ for $z^k$, the product of $k$ copies of $z$) and per unit of multiplicity. This is the analogue of $(\log p)/p$ per factor in the box on page~\ref{guide:1}. The weight comes from Dwork's power series \cite{Dwork}, \cite[Ch.~IV, \S2 and Ch.~V, \S2]{Koblitz}, $\exp(\pi_p(Z-Z^p))$, where $\pi_p^{p-1}=-p$; this choice of $\pi_p$ makes the series converge a little beyond the unit disc $p$-adically. Its coefficient of $Z^j$ has $p$-adic valuation at least $j(p-1)/p^2$ (page~\ref{guide:8}); the valuation can be fractional, since the coefficients lie in $\Q(\pi_p)$, and multiplying by $\log p$ gives $j\,w(p)$ (page~\ref{guide:9}). The exponent contains $Z-Z^p$ because of Fermat's congruence $z^p\equiv z\bmod p$.
+
+The prime number theorem gives $\sum_{X<p\le qX}w(p)\to\log q$. Where U uses this limit, for its later sensors (page~\ref{guide:10}), no rate is needed. P needs more: the \emph{sign} of the small error, for suitable unions of intervals of total logarithmic length $\log q$. To determine it, P uses the Euler product, the functional equation and contour integration, as in the classical proofs of the prime number theorem \cite[Ch.~17--18]{Davenport}. The difficulty is to make one pair of zeros dominate the others over a whole range of dilations (page~\ref{guide:4}).
+
+\topic{Which two theorems are imported?}
+\textbf{Geometry (page~\ref{guide:7}).} A matrix has a rank. For three or more indices, different ways of making a matrix out of the same tensor can give different ranks. Building on Strassen's theory \cite{Strassen,Strassen91}, OpenAI's geometric companion paper \cite{OAIeuclid} constructs a consistent extension of log rank to tensors whose indices have assigned locations in the plane. The locations let the proof price data by where it is available: for two points the measurement is their distance times log rank (page~\ref{guide:7}), and L separates its pieces by placing them on different sides of a line.
+
+\textbf{Arithmetic (page~\ref{guide:8}).} For a nonzero integer, the sum of the logarithms of its prime factors, counted with multiplicity, equals the logarithm of its absolute value; over any set of primes only the inequality $\le$ remains. OpenAI's arithmetic companion paper \cite{OAIadelic} proves a tensor version of this inequality. It bounds the sum of the contributions detected at different primes by the logarithm of the Euclidean norm of one integer array.
+
+\topic{What is proved in the zeta argument itself?}
+For U, two Vandermonde interpolations finish the argument (page~\ref{guide:10}). The prime estimates reach only selected frequencies of an output $z$, while an independent integer $u$ can be reached at all of them. So the first interpolation extracts the powers of an output $z$ from the values of $u+az$, where one integer parameter $a$ is shared by many independent copies of the table. The second recovers the basis vector of $z$ itself from those powers. For L, the proof must show that the extra digits in an output raise $J$. Repeating a digit already recorded at a point adds nothing. So L records a permutation, which reorders the coordinates of a vector of digits, on one side of a line. The \emph{mirror bound} shows that recording the reordered vector on the other side raises $J$ by a definite amount (page~\ref{guide:11}).
+\topic{How does this proof compare with the Alpöge--Anthropic proof?}
+L.~Alpöge's proof \cite{alpoge} of the Riemann hypothesis and of its generalization to Dirichlet $L$-functions, produced with Anthropic's Claude and formalized in Lean, has the same architecture but takes its arithmetic from elsewhere. We describe it in the shortened formal version of L.~Sernau and collaborators \cite{short}, as outlined in \cite{outline}. Both proofs show that a count of primes cannot exceed its predicted value by much at large scales, and both show that a zero off the critical line would force such an excess: here step P does this, there Landau's lemma. Both bound the count by playing divisibility by many primes against size, so that main terms cancel. What remains is the excess multiplied by a large parameter $m$ (a little below $\sqrt X$ here, between $\sqrt x$ and $2\sqrt x$ there), against a margin. Here the margin is $A\log q$, with $A$ about $\sqrt{\log m}$. In Alpöge's proof the main inequality gives, up to smaller terms, $m\,R(x)\le\varphi(Q)\,L^6$, where $R(x)$ is the excess and $L$ is a small power $x^\eta$ of $x$; hence $R(x)\le x^{-1/2+6\eta}$. Both proofs need three ingredients: an upper bound forced by divisibility, a supply of nonzero objects, and a lower bound generalizing ``a nonzero integer is at least~$1$''. They differ as follows.
+
+\smallskip
+{\small\renewcommand{\arraystretch}{1.15}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.15\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & \textbf{This proof} & \textbf{Alpöge--Anthropic}\\
+\midrule
+Primes counted & all primes in a union of intervals of logarithmic length $\log q$ near $X$, weight $w(p)$ & prime powers $n\le x$ with $n\equiv1\bmod Q$, $Q=18480$, weight $\Lambda(n)(1-\chi_d(n))(\frac1n-\frac1x)$; here $\Lambda$ is von Mangoldt's function and $\chi_d$ the Legendre symbol modulo a prime $d\equiv9239\bmod Q$. Apart from powers of $d$, these are the odd powers of the primes inert in $\Q(\sqrt{-d})$: the prime powers represented by no binary quadratic form of discriminant $-d$\\
+Sign of the excess & Gaussian smoothing and a random choice of intervals (page~\ref{guide:4}) & the weight $1-\chi_d$ gives the zeros of $L(s,\psi)$, for the characters $\psi$ modulo $Q$, and of the twists $L(s,\psi\chi_d)$ opposite signs; $d$ is chosen, using the Pólya--Vinogradov inequality \cite[Ch.~23]{Davenport}, so that the twists have no zeros near the hypothetical zero; Landau's lemma \cite{landau} on Dirichlet integrals of nonnegative functions then needs a bound from one side only\\
+Divisibility & Fermat's congruence at every prime, through Dwork's series: $(p-1)/p^2=1/p-1/p^2$ per factor & at an inert prime the elliptic curve with complex multiplication (CM) attached to a form has supersingular reduction \cite{deuring}; this makes the high derivatives at $0$ of the theta functions of the forms divisible by $p$, at the rate $p/(p^2-1)=1/p+1/p^3+\cdots$ per order of derivative\\
+The object & integer tensors built from a table, measured by generalized log ranks $H$ and $J$ & one Gram determinant (the determinant of the matrix of inner products) of vectors made from theta derivatives at the CM points of the forms by a chain of $m$ theta lifts; each lift contributes the divisibility once more, which supplies the factor $m$\\
+Upper bound & U: divisibility against size, combined over the primes by the product inequality (pages~\ref{guide:8}--\ref{guide:10}) & Theorem A: the forced prime factors make the vectors short; Hadamard's inequality \cite{HadamardDet} bounds the determinant above\\
+Nonvanishing & L: extra base-$q$ digits make $G$ as large as we like (page~\ref{guide:11}) & Theorem B: almost as many independent vectors as the dimension, from a Poincaré series and its second moment\\
+``Nonzero $\ge1$'' & U's product inequality is a tensor form of it (page~\ref{guide:8}) & Theorem C: a lower bound for the determinant from the product formula and Hecke $L$-values, with the same main term as Theorem A, which cancels\\
+Moduli & one fixed prime $q$, the digit base & $Q$ and the prime $d$; an auxiliary multiple of $Q$ with the same prime factors supplies the coordinates\\
+Proves & ERH for Dedekind zeta functions; hence RH, GRH for Dirichlet $L$-functions, and no zeros (or poles) off the critical line in the strip for finite-order Hecke and Artin $L$-functions & RH and GRH for Dirichlet $L$-functions\\
+\bottomrule
+\end{tabularx}}
+
+\smallskip
+In short, Alpöge's proof draws its divisibility from complex multiplication and modular forms, and its objects are classical: quadratic forms, theta functions and one determinant. This proof needs only Fermat's congruence and Dwork's series, available at every prime, and pays for that with the tensor machinery of pages~\ref{guide:5}--\ref{guide:11}.
+
+\refnote{OpenAI's manuscript \cite{OAI}: §§2.3--2.5, §3 and Appendix A (the primes), Theorem 9.2 (Dwork's series in the tag pressure inequality), §12.3 (the two interpolations) and Theorem 16.1 (the mirror bound). Alpöge--Anthropic: Alpöge's announcement of 20 November 2026, the shortened formal proof of Sernau and collaborators, and M.~Rubinstein, \emph{An outline of the shortened proof of the Riemann Hypothesis}, version~1.5.15, \url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf}. OpenAI's two companion papers are \emph{Euclidean geometry in the asymptotic spectrum of tensors} and \emph{Adelic comparison for tensors and Hodge filtrations}.}
+
+\setlength{\parskip}{4.5pt}
+\pagehead{03 \quad The determinant model}{One integer, a different calculation at each prime}\label{guide:3}
+To bound a sum over primes, look for a nonzero integer divisible by a known power of each prime in the sum. The product of these powers cannot exceed the absolute value of the integer. A determinant is useful because column operations let us prove divisibility in a different way for each prime while keeping the integer fixed.
+
+Take distinct integers $y_0,\ldots,y_M$ in $[0,Y]$. Put the powers $1,y_i,\ldots,y_i^M$ in row $i$. Vandermonde's formula gives
+\begin{equation}
+ D=\det(y_i^j)_{0\le i,j\le M}=\prod_{0\le i<j\le M}(y_j-y_i).
+\end{equation}
+Each of the $M(M+1)/2$ differences $y_j-y_i$ has absolute value between $1$ and $Y$. Thus $1\le |D|\le Y^{M(M+1)/2}$.
+
+\topic{How to make whole columns divisible by a prime}
+Fix a prime $p$. By Fermat's congruence $p$ divides $t^p-t$ for every integer $t$. In column $j$, write $j=kp+r$ with $0\le r<p$. In column $j$ the entries are the values of $t^j$ at $t=y_0,\ldots,y_M$. Replace them by the values of
+\begin{equation}
+                    t^r(t^p-t)^k .
+\end{equation}
+The new polynomial has leading term $t^j$. Change columns in descending order of $j$, so that when column $j$ is changed the columns before it still hold $1,t,\ldots,t^{j-1}$. The change then adds a combination of these columns to column $j$, preserving $D$. Every entry in the new column is divisible by $p^k$. Factoring out $p^{\lfloor j/p\rfloor}$ in each column proves that $p$ divides $D$ at least $\sum_{j=1}^M\lfloor j/p\rfloor$ times.
+
+\eg With $y_i=i$ for $i=0,1,2,3$, the determinant is
+\begin{equation}
+ \det\!\begin{pmatrix}1&0&0&0\\1&1&1&1\\1&2&4&8\\1&3&9&27\end{pmatrix}
+ =1!\,2!\,3!=12.
+\end{equation}
+For $p=2$ use $1,t,t^2-t,t(t^2-t)$. The last two columns give a factor $2^2$. Return to the original matrix. For $p=3$ use $1,t,t^2,t^3-t$. The last column gives a factor $3$. Together these factors account for all of $12$.
+
+\topic{The limit of the determinant estimate}
+Take logarithms of the divisibility bound and the size bound for $D$.
+\begin{equation}
+ \sum_{p\le M}\log p\sum_{j=1}^{M}\left\lfloor\frac jp\right\rfloor
+ \ \le\ \log|D|\ \le\ \frac{M(M+1)}2\log Y .
+\end{equation}
+Take $y_i=i$ and $Y=M$. Divide by $M(M+1)/2$. Each floor differs from $j/p$ by less than $1$, so replacing the $M$ floors for $p$ by $j/p$ costs less than $M\log p$, and after division at most $2\sum_{p\le M}\log p/(M+1)$ in total. This is bounded by Chebyshev's estimate \cite{Chebyshev} $\sum_{p\le M}\log p=O(M)$. We obtain $\sum_{p\le M}(\log p)/p\le\log M+O(1)$, the upper half of Mertens's estimate \cite{Mertens}.
+
+\key{P produces an excess that tends to zero (page~\ref{guide:4}), and the proof must detect it. The bounded error above is too large. Replacing $D$ by $D^m$ multiplies the divisibility, the size bound and the error by the same factor $m$ after taking logarithms. The proof therefore passes from one determinant to tensors (pages~\ref{guide:5}--\ref{guide:11}). There each prime is counted $m$ times, while the slack in the size bound is only $C\sqrt{\log m}$ (page~\ref{guide:1}), so the excess $b/m$ becomes a surplus $b$.}
+\refnote{OpenAI's manuscript \cite{OAI}, equation (1.5), proved in §2.1.}
+
+\pagehead{04 \quad P \enspace / \enspace Analytic number theory}{How a zero produces an excess of primes}\label{guide:4}
+Fix a prime $q$ as the base for the digits used on page~\ref{guide:11}. Count each variable prime $p$ with the weight $w(p)=(1-1/p)(\log p)/p$ of page~\ref{guide:2}. By partial summation the prime number theorem gives $\sum_{X<p\le qX}w(p)=\log q+o(1)$ as $X\to\infty$. More generally the main term for a fixed union of disjoint intervals scaled by $X$ is the sum of their \emph{logarithmic lengths}, where the length of $(a,b]$ is $\log(b/a)$.
+
+\eg In base $3$, replace $(X,3X]$ by $(X,2X]$ and $(6X,9X]$. We have multiplied the endpoints of the piece $(2X,3X]$ by $3$. The total logarithmic length remains $\log2+\log(9/6)=\log3$, but the primes counted can change. Such moves by powers of $q$ are how P will turn a smooth weight into actual intervals below.
+
+\topic{What a zero adds to the main term}
+For $\Re s>1$ the logarithmic derivative of the Euler product gives
+\begin{equation}\label{eq:euler}
+ -\frac{\zeta'(s)}{\zeta(s)}=\sum_p\sum_{a\ge1}\frac{\log p}{p^{as}} .
+\end{equation}
+At $s=1$ the term $a=1$ is $(\log p)/p$. It differs from $w(p)$ by $(\log p)/p^2$, and these differences sum to $O(1/X)$ over $p$ near $X$. The prime squares $p^2$ near $X$ contribute of order $X^{-1/2}$, and higher powers less. To estimate a smoothed sum of $(\log p)/p$ near $X$, integrate \eqref{eq:euler} against the Mellin transform of a smooth weight scaled to $X$, and move the line of integration to the left (as in \cite[Ch.~17]{Davenport} for a sharp cutoff). The pole at $s=1$ gives the main term. A conjugate pair of zeros $\beta\pm i\gamma$ contributes a term which, for a fixed weight, varies with $X$ as follows; the exponent is $\beta-1$ rather than $\beta$ because each prime carries the factor $1/p$.
+\begin{equation}
+ \text{constant}\cdot X^{\beta-1}\cos(\gamma\log X+\text{phase}).
+\end{equation}
+If a zero lies off the critical line, the functional equation gives one with $\beta>1/2$. Its power of $X$ decays more slowly than $X^{-1/2}$, so it dominates the corrections from $w(p)$ and from prime powers above.
+
+Other zeros could cancel this contribution. The proof weights the primes by the Gaussian average, in $\log p$, of an interval of logarithmic length $\log q$. The Gaussian suppresses contributions from zeros with large $|\gamma|$, and the proof varies its width and slides its centre along the logarithmic axis to make one pair dominant and its contribution positive. This smooth weight must then be replaced by actual intervals of total logarithmic length $\log q$. Its translates by multiples of $\log q$ sum to $1$, so for each point they form a probability distribution over the powers of $q$. Cut a period into small cells and move each cell by a power of $q$ drawn from this distribution, as in the example above. The expected prime sum keeps the excess, and Hoeffding's inequality \cite{Hoeffding} gives one choice of moves that keeps a positive excess simultaneously for a range of dilations. Nothing here is random. The primes are fixed, and the probability of a set of moves is its share of all possible moves, weighted by the distribution above. Since each small cell contains at most one prime, the prime sum is a sum of independent bounded terms, one per cell. Hoeffding's inequality bounds the share of moves that lose the excess at one dilation. Summed over a fine net of dilations these shares are less than $1$, so some choice of moves loses it at none. (The Lean proof chooses the moves one cell at a time, keeping an exponential-moment bound, and never mentions probability.) Finally it trims the interval endpoints slightly, so that no counted prime lies near an endpoint, where a small dilation could move it in or out.
+
+\topic{How much excess is enough?}
+The tensor argument counts each prime with multiplicity $m$, a power of $q$ slightly below $\sqrt X$. The error estimate in U contains a term of order $m^2/X$ times a small power of $m$, so we need room below the square root. Choose $m=X^{1/2-\delta}$ on the selected scales, with $\delta>0$ small compared with $\beta-1/2$. Then $mX^{\beta-1}=X^{\beta-1/2-\delta}$ grows. The argument retains a slowly growing power of $m$, denoted by $b$, after its error estimates.
+
+\key{\textbf{Conclusion P.} At arbitrarily large $X$, there is a union $I$ of intervals with endpoints of moderate size (between $1/b$ and $b$) and total logarithmic length just under $\log q$ (the intervals are trimmed slightly at their ends; before trimming, for instance $(1,2]\cup(6,9]$ for $q=3$), such that $\sum_{p:\,sp\in I}w(p)\ge\log q+b/m$ for a range of $s$ near $1/X$. The primes counted lie in $I/s$, near $X$, obtained by dividing each endpoint of $I$ by $s$. The excess $b/m$ tends to zero, consistently with the prime number theorem. Multiplication by $m$ makes it grow to $b$.}
+\refnote{OpenAI's manuscript \cite{OAI}: Theorem 3.1 (one interval of dilations), Definition 3.2 (regular data), Lemma 3.3 (prime excess), §§3.3--3.4 (Gaussian smoothing and the fundamental domain) and Appendix A (primes in short intervals). Base $3$ illustrates the arithmetic. The Lean proof fixes $q\ge10^6$.}
+
+\pagehead{05 \quad The tensor}{From a table of functions to a tensor}\label{guide:5}
+Let $E=\{1,2,3\}$. Consider two integer-valued functions $f$ and $g$ on $E$.
+\begin{equation}
+\begin{array}{c|rr}
+ e & f(e) & g(e)\\ \hline
+ 1 & 7 & 12\\
+ 2 & 3 & 15\\
+ 3 & 7 & 15
+\end{array}
+\end{equation}
+Use one vector space for each column. Index its standard basis by the distinct values in that column, in increasing order. Use $u_e$ for the label $e$, $v_a$ for a value $a$ of $f$, and $w_b$ for a value $b$ of $g$.
+\begin{equation}
+\begin{array}{@{}lll@{}}
+u_1=(1,0,0) & v_3=(1,0) & w_{12}=(1,0)\\
+u_2=(0,1,0) & v_7=(0,1) & w_{15}=(0,1)\\
+u_3=(0,0,1) & &
+\end{array}
+\end{equation}
+The subscript on $v_7$ is the value $7$ of $f$. The three spaces have dimensions $3,2,2$, the numbers of distinct values in the respective columns.
+
+\topic{The three individual tensor products}
+Each tensor has $3\cdot2\cdot2=12$ entries, one for every triple
+\begin{equation}
+ (i,a,b)\in\{1,2,3\}\times\{3,7\}\times\{12,15\}.
+\end{equation}
+The entry of $u\otimes v\otimes w$ at $(i,a,b)$ is $u(i)v(a)w(b)$. The three rows give
+\begin{equation}
+\begin{aligned}
+ T_1&=u_1\otimes v_7\otimes w_{12}=(1,0,0)\otimes(0,1)\otimes(1,0),\\
+ T_2&=u_2\otimes v_3\otimes w_{15}=(0,1,0)\otimes(1,0)\otimes(0,1),\\
+ T_3&=u_3\otimes v_7\otimes w_{15}=(0,0,1)\otimes(0,1)\otimes(0,1).
+\end{aligned}
+\end{equation}
+The only nonzero entry of $T_1$ is $T_1(1,7,12)=1\cdot1\cdot1=1$. At each of the other eleven triples at least one factor vanishes. For example, replace $1$ by $2$, $7$ by $3$, or $12$ by $15$, one change at a time. The resulting entries are
+\begin{equation}
+ T_1(2,7,12)=0,\qquad T_1(1,3,12)=0,\qquad T_1(1,7,15)=0.
+\end{equation}
+
+\topic{Their sum}
+Add the arrays entry by entry. The two tables display all twelve entries of the sum, six for each value of $b$.
+\begin{equation}
+\begin{gathered}
+ T=T_1+T_2+T_3=\sum_{e\in E}u_e\otimes v_{f(e)}\otimes w_{g(e)},\\[4pt]
+ \begin{array}{c|cc}
+ T(i,a,12)&a=3&a=7\\ \hline
+ i=1&0&1\\ i=2&0&0\\ i=3&0&0
+ \end{array}
+ \qquad\qquad
+ \begin{array}{c|cc}
+ T(i,a,15)&a=3&a=7\\ \hline
+ i=1&0&0\\ i=2&1&0\\ i=3&0&1
+ \end{array}
+\end{gathered}
+\end{equation}
+The sum $T$ has three ones, at $(1,7,12)$, $(2,3,15)$ and $(3,7,15)$, and nine zeros. It is the indicator of the graph of $e\mapsto(f(e),g(e))$. The functions themselves may take values in any finite sets.
+
+\key{Reducing the \emph{entries} of $T$ modulo $3$ leaves all twelve entries unchanged. The vectors $w_{12}$ and $w_{15}$ remain distinct. Reducing the \emph{values} of $g$ modulo $3$ before forming $T$ replaces $12$ and $15$ by the same value $0$. The proof keeps outputs distinct by the first procedure and records auxiliary residues by the second.}
+\refnote{OpenAI's manuscript \cite{OAI}: §4.1 and Definition 4.1 (placed tensors and centered label tensors). The numbers in this example illustrate the definition.}
+
+\pagehead{06 \quad U \enspace / \enspace Measuring the tensor}{What does an additional function contribute?}\label{guide:6}
+\setlength{\parskip}{2.5pt}
+Assign each tensor index a point in $\R^2$. Indices at the same point can be merged into one index, whose values are the pairs of values. The operations that cannot increase $H$ or $J$ are linear maps applied at each point separately; no operation may mix indices at different points.
+
+\topic{A matrix with two locations}
+Omit $g$ from page~\ref{guide:5}. The matrix $M$ below has $M(e,a)=1$ if $f(e)=a$ and $0$ otherwise. Its six entries are rational. Separately, choose one point $R=(0,0)$ for the row index $e$ (all three rows) and one point $C=(1,0)$ for the column index $a$ (both columns). The distance $\|R-C\|_2$ is measured in the plane. We display the placement in the notation for $H$ here and suppress it elsewhere.
+\begin{equation}
+ M=\begin{array}{c|cc}
+ e\backslash a&3&7\\ \hline
+ 1&0&1\\2&1&0\\3&0&1
+ \end{array}
+ \qquad H(M;R,C)=\|R-C\|_2\,\log\rk_{\Q} M .
+\end{equation}
+The rank is two, so $H=\log 2$. Move $C$ to $(2,0)$ while keeping $R$ fixed. The entries and the rank stay the same, but the distance doubles and $H=2\log 2$.
+
+Return $C$ to $(1,0)$ and record $g$ there too. Column labels are now pairs $(f(e),g(e))$. Rows $1$ and $3$ have their ones in different columns, $(7,12)$ and $(7,15)$. Row $2$ uses $(3,15)$. The rank rises to three and $H$ increases by $\log(3/2)$. These ranks hold over every field.
+
+\topic{What is repeated in a tensor power?}
+The tensor square $M\otimes M$ uses the \emph{whole table for $f$ twice}. Its nine rows are indexed by all ordered pairs of labels from $\{1,2,3\}$. Row $(1,2)$ has its one in column $(7,3)$, while row $(2,1)$ uses $(3,7)$. Both row indices stay at the row point and both column indices at the column point, so the distance is unchanged. All four possible pairs of function values occur, so the rank is $2^2=4$. The logarithm turns this multiplication into addition.
+
+The rows of $T^{\otimes r}$ correspond to all $r$-tuples of labels, and $H(T^{\otimes r})=rH(T)$. Page~\ref{guide:10} divides the cost of a shared interpolation parameter among these $r$ factors.
+
+\topic{Where do the new indices go?}
+In $T^+$ put the index of each exact output at the fixed point $(1/100,0)$, close to the origin on the segment towards $(1,0)$. For each auxiliary function $x$, called a \emph{low signal}, put the index of $x\bmod q$ at a specified point $V$, its \emph{destination}.
+
+Use three rules. A function is \emph{available} at a point if the indices there determine its value. Thus the label $e$ makes every function available at the origin. Functions of available values are also available. A function available at two points is available along the joining segment. Recording an available value costs nothing extra. For the first two rules, copying a value already determined at a point is a linear map at that point, which cannot increase $H$ or $J$. For the third, an interior point of a segment does not enlarge it (see the example below).
+
+For each low signal $x$ take the convex hull of finitely many points where $x$ is available, including the origin. Its \emph{width} is half the perimeter, or the length for a segment. If adding $V$ increases this width by $\Delta W_x$, allow $\Delta W_x\log q$ for the residue $x\bmod q$. The reason for this price: a label with $q$ values shared over a set of width $w$ costs $w\log q$ (page~\ref{guide:7}), so enlarging the width by $\Delta W_x$ is worth $\Delta W_x\log q$. The budget $B$ is the sum of these allowances.
+
+\key{Recall $G=(J(T^+\bmod q)-H(T)-B)/n$. For matrices $J$ uses rank over $\F_q$. The proof chooses $H,J$ with $J(T\bmod q)\le H(T)$ for the same integer tensor $T$.}
+
+\eg Take $N$ labels $e=1,\ldots,N$ and one output $y(e)=e$, with no low signals. If $T$ records only the labels at the origin, $H(T)=0$. Then $T^+$ is the identity matrix with indices $1/100$ apart and $G=(\log N)/100$. If $T$ already records $e$ at $(1,0)$, the output lies on the old segment and $G=0$. The first table gains only because nothing in $T$ gives the output tags at frequency $1$, so it fails the multiplicity test (page~\ref{guide:9}); the second passes but gains nothing. The task of L is to pass the test and still gain.
+\refnote{OpenAI's manuscript \cite{OAI}: §2.4 (from matrix rank to tensor functionals), §4.2 (two functionals on placed tensors), §§5.1--5.2 (the excess per output; height and angular budgets) and Lemma 6.1 (reveal).}
+
+\pagehead{07 \quad U \enspace / \enspace The geometric theorem}{Why ordinary matrix rank is not enough}\label{guide:7}
+\setlength{\parskip}{3pt}
+For two locations $H$ is distance times log rank. With three locations, which index should supply the rows of the matrix? Different choices can give different ranks.
+
+\topic{Why a simple average fails}
+Place three binary indices at $A,B,C$. Each array below has ones at the listed triples and zeros elsewhere. For the first rank use the $A$ index for rows and the pair $(B,C)$ for columns. For the second use $B$ for rows and $(A,C)$ for columns. (Including the rank using $C$ fails in the same way.)
+\begin{equation}
+\begin{array}{lcc}
+ \text{Triples with entry one, in order }(A,B,C)&\text{Rank using }A&\text{Rank using }B\\ \hline
+ (0,0,0),\ (1,0,1)&2&1\\
+ (0,0,0),\ (0,1,1)&1&2
+\end{array}
+\end{equation}
+In the first array the two $A$ rows have their ones in different columns, whereas only one $B$ row is nonzero. For either array, the geometric mean of the ranks is $\sqrt2$. The average of their logarithms is $\log\sqrt2$.
+
+Now take the \emph{direct sum}. Keep the first array. In the second, replace $0,1$ by $2,3$ in each index so its ones now occur at $(2,2,2)$ and $(2,3,3)$. The two arrays occupy separate blocks whichever rows we choose. Both ranks become $3$. Thus the geometric mean of the ranks is $3$, whereas adding the geometric means for the two blocks gives only $2\sqrt2<3$. So the geometric mean fails the direct-sum rule for rank, and fails it in the wrong direction even for the inequality $\le$, which is what we need below to bound ordinary sums. Its logarithm, the average of the two log ranks, cannot serve as our extension of log rank.
+
+\topic{What Strassen's theory supplies}
+In Strassen's theory \cite{Strassen} a \emph{spectral point} assigns a nonnegative real number to every tensor on a fixed set of locations. Like rank, the number adds on direct sums, multiplies on tensor products and cannot increase under separate linear maps at the points. We normalize so that the tensor with a single entry $1$ and zeros elsewhere gets the value $1$. Then a \emph{shared label} with $r$ values, the tensor with entry $1$ exactly where all indices have the same value, is a direct sum of $r$ such tensors and gets the value $r$.
+
+How does this control the ordinary sum on page~\ref{guide:5}? In the direct sum above, send the basis vectors labelled $2,3$ back to those labelled $0,1$ at each point. This gives the ordinary sum, with overlapping entries added. Since these linear maps cannot increase the assigned number, its value on an ordinary sum is at most the sum of its values on the summands.
+
+\topic{Which rules will we use?}
+On a set of points of positive width $w$ (at least two distinct points), OpenAI's geometric companion paper \cite{OAIeuclid} gives a spectral point whose value on $T$ is $\exp(H(T)/w)$. The choices for smaller and larger sets give the same $H(T)$ whenever $T$ uses only the smaller set. In particular, adding an unused point changes nothing, even if it changes $w$.
+
+Thus $H$ adds on tensor products and cannot increase under a linear map at one point. For instance, a linear map sending each basis vector labelled $a$ to the one labelled $a\bmod q$ acts on every row in the sum on page~\ref{guide:5} at once. For an ordinary sum it is $\exp(H/w)$ that is subadditive. For two points $H$ is their distance times log rank, because row and column operations turn a matrix of rank $r$ into a shared label with $r$ values, and back.
+
+\key{For a shared label with $r$ values on a set of width $w$ this gives $\exp(H/w)=r$, so $H=w\log r$. Thus sharing a binary label between two points a unit apart costs $\log 2$. Copying it to the midpoint leaves $w=1$ and costs nothing extra. Copying it instead to the third vertex of a unit equilateral triangle gives $w=\tfrac32$, half the perimeter (page~\ref{guide:6}), and the cost $\tfrac32\log 2$.}
+\refnote{\emph{Euclidean geometry in the asymptotic spectrum of tensors}, Introduction, \emph{Why a spectral point is needed} and \emph{Proof strategy}. The example adapts the paper's two cuts of a square.}
+
+\pagehead{08 \quad U \enspace / \enspace Local arithmetic}{What does a congruence between rows contribute?}\label{guide:8}
+\setlength{\parskip}{3.5pt}
+Place the row index of the following matrix $U$ at $(0,0)$ and the column index at $(1,0)$. Subtract row one from row two, then column one from column two.
+\begin{equation}\label{eq:matrix}
+ U=\begin{pmatrix}1&1\\1&6\end{pmatrix}
+ \ \xrightarrow{\ R_2\gets R_2-R_1\ }\
+ \begin{pmatrix}1&1\\0&5\end{pmatrix}
+ \ \xrightarrow{\ C_2\gets C_2-C_1\ }\
+ \begin{pmatrix}1&0\\0&5\end{pmatrix}.
+\end{equation}
+The original rows $R_1=(1,1)$ and $R_2=(1,6)$ are independent over $\Q$. Since $R_2-R_1=(0,5)$ they agree coordinate by coordinate modulo $5$, but disagree modulo $25$. Replacing $6$ by $26$ makes the rows agree even modulo $25$. Both matrices have rank one modulo $5$. How can we distinguish the two powers of $5$?
+
+\topic{Two ways of counting the diagonal entries}
+Over $\Q$, rank counts each nonzero diagonal entry once. At unit distance $H(U)=\log 2$. At a prime $p$, give a diagonal entry $a\ne0$ weight $|a|_p=p^{-v_p(a)}$, where $v_p(a)$ counts the factors of $p$ in $a$. Thus $|5|_5=1/5$ and $|25|_5=1/25$.
+
+The local measurement $\mathcal P_p$ gives a single entry the value $\log|a|_p$. As with rank on diagonal blocks, at unit distance the counts $\exp(\mathcal P_p)$ add. This explains why we sum the weights before taking the logarithm. A linear map at one point whose entries are integers cannot increase $\mathcal P_p$. The operations in \eqref{eq:matrix} and their inverses use only integers, so they preserve both measurements. The contribution of $p$ is the difference
+\begin{equation}\label{eq:local}
+\begin{aligned}
+ p=5:\quad &H(U)-\mathcal P_5(U)=\log 2-\log(|1|_5+|5|_5)=\log 2-\log(1+1/5)=\log(5/3),\\
+ p\ne5:\quad &H(U)-\mathcal P_p(U)=\log 2-\log(|1|_p+|5|_p)=\log 2-\log(1+1)=0.
+\end{aligned}
+\end{equation}
+Replacing $6$ by $26$ gives diagonal entries $1,25$. The contribution at $5$ rises to $\log 2-\log(1+1/25)=\log(25/13)$.
+
+\topic{How one inequality combines different primes}
+For a single integer $a\ne0$, $H([a])=0$ and $\mathcal P_p([a])=\log|a|_p=-v_p(a)\log p$, so $H([a])-\mathcal P_p([a])=v_p(a)\log p$. Summing over $p$ gives $\sum_pv_p(a)\log p=\log|a|$, which is prime factorization. For tensors the \emph{product inequality} \cite{OAIadelic} supplies one $H$ for the entire proof. Given a nonzero integer tensor $A$ and finite set $S$ of primes, it supplies measurements $\mathcal P_p$ such that
+\begin{equation}\label{eq:product}
+ 0\le\sum_{p\in S}\bigl(H(A)-\mathcal P_p(A)\bigr)
+ \le \log\|A\|_2,\qquad \|A\|_2^2=\sum_{\text{entries }a\text{ of }A}|a|^2.
+\end{equation}
+For $A=U$ and $5\in S$ this gives $\log(5/3)\le\log\sqrt{39}$. Each $\mathcal P_p$ satisfies $\mathcal P_p(B)\le H(B)$ for every array $B$ with $p$-integral entries, that is, entries $b$ with $|b|_p\le1$ (no $p$ in the denominator). The theorem may supply different measurements for different $A$. Dwork's estimate (page~\ref{guide:9}) must therefore apply to every such measurement.
+
+\topic{How the measurement modulo a prime arises}
+Move the two points for $U$ to distance $t>0$ and write $U_t$ for this placement. The count that adds on diagonal blocks is now $\exp(\mathcal P_5/t)$, while a $1\times1$ block $[a]$ still has $\mathcal P_5([a])=\log|a|_5$. The blocks $[1]$ and $[5]$ of $\operatorname{diag}(1,5)$ therefore count $1$ and $5^{-1/t}$, and
+\begin{equation}
+ \mathcal P_5(U_t)=t\log(1+5^{-1/t}),\qquad
+ \lim_{t\downarrow0}\frac{\mathcal P_5(U_t)}t=\log 1 .
+\end{equation}
+This is log rank modulo $5$. For general $q$ fix one $q$-adic measurement $\mathcal P_q$ from the product inequality. Shrink all distances by $t$ and take the same initial slope. As the entry $5$ dropped out above, it depends only on the entries modulo $q$, and it defines $J$ for a nonzero reduction. Take an integer tensor $T$ with $T\bmod q\ne0$. At $t=0$ all points coincide and $\mathcal P_q(T_0)=0$, and $t\mapsto\mathcal P_q(T_t)$ is convex, so its initial slope is at most its value at $t=1$. This gives $J(T\bmod q)\le\mathcal P_q(T)\le H(T)$; for $U$ at $q=5$ it reads $0\le\log(6/5)\le\log2$.
+\refnote{OpenAI's manuscript \cite{OAI}: §2.5 (the adelic comparison), Theorem 4.2 (adelic comparison over all number fields) and Lemma 4.3 (functionals over residue fields); the arithmetic companion paper \cite{OAIadelic}. The product inequality is given here over the rationals with the usual absolute values.}
+
+\pagehead{09 \quad U \enspace / \enspace The upper bound}{How primes limit the use of output powers}\label{guide:9}
+\setlength{\parskip}{1.5pt}
+The entries of $T$ are zeros and ones. To use the product inequality \eqref{eq:product}, weight each row $e$ of $T$ by the coefficients of a polynomial in the output value $z(e)$, one coefficient for each power of an auxiliary variable $Y$; the row's entry $1$ becomes an integer. For example, the coefficient of $Y$ in $(z(e)-Y)^3$ is $-3z(e)^2$, which is $-48$ on a row with $z(e)=4$. In the tensor power $T^{\otimes N}$ (page~\ref{guide:6}) a row is an $N$-tuple $(e_1,\ldots,e_N)$; multiply the weights of its $N$ entries. Grouping the terms of a prescribed total degree in $z$ gives an integer array, called a \emph{sector}.
+
+\topic{How much does one prime contribute?}
+For a rational prime $p$, choose an algebraic integer $\pi_p$ satisfying $\pi_p^{p-1}=-p$. With $v_p(p)=1$ we have $v_p(\pi_p)=1/(p-1)$. The exponent $Z-Z^p$ is suggested by Fermat's congruence $z^p\equiv z\bmod p$. The choice of $\pi_p$ gives $(\pi_p Z)^p/p=-\pi_p Z^p$, so $\pi_p(Z-Z^p)=\pi_pZ+(\pi_pZ)^p/p$. These are the first two terms of the exponent of the Artin--Hasse series \cite{ArtinHasse}, \cite[Ch.~IV, \S2]{Koblitz} $\exp(X+X^p/p+X^{p^2}/p^2+\cdots)$ at $X=\pi_pZ$, whose coefficients are $p$-integral. The remaining terms start in degree $p^2$, and comparing the two series gives Dwork's coefficient bound
+\begin{equation}
+ \exp\!\bigl(\pi_p(Z-Z^p)\bigr)=\sum_{j\ge0}a_j Z^j,\qquad
+ v_p(a_j)\log p\ \ge\ j\,\underbrace{\frac{p-1}{p^2}\log p}_{w(p)} .
+\end{equation}
+For $p=3$, $\pi_3=\sqrt{-3}$: the coefficient of $Z^3$ is $\pi_3^3/6-\pi_3=-3\pi_3/2$, of valuation $3/2$, though $\pi_3^3/6$ alone has valuation $1/2$. So Fermat's congruence becomes $p$-adic decay of $w(p)$ per unit of degree in $z$, which is what the sectors will feel.
+
+\topic{When can we count the same prime repeatedly?}
+A test maps functions on $E$ into an auxiliary algebra, preserving sums and products. In this algebra vectors called \emph{momenta} add under multiplication, as exponents do in a power series. Momenta are vectors $P=(s,t)\in\R^2$; call $s$ the \emph{frequency}. A \emph{tag} records one unit of multiplicity at a momentum, much like one order of vanishing of a power series: tags add when factors multiply. A tag does not say that $p$ divides the output $z(e)$.
+
+The test fixes a dilation $\lambda$ in a prescribed range. A good test satisfies two rules.
+
+\textbf{1.} If a function is available at a point $v\in\R^2$ in $T$, its image has $m$ tags at every momentum $P$ with dot product $P\cdot v>3/4$.
+
+\textbf{2.} Each low signal $x$ has a prescribed set of frequencies $S_x$. Its image has at least one tag at every momentum $P=(s,t)$ whose dilated frequency $\lambda s$ lies in $S_x$ and with $P\cdot V>3/4$, where $V\in\R^2$ is the destination of $x$.
+
+To pass the \emph{tag test}, each output must have $m$ tags at frequency $1$ in every good test over fields where $q\ne0$. U uses this conclusion over $\F_p$. For each way of writing a nonzero momentum as a sum of momenta from the factors of a product, add the tag counts of those factors. The least sum, capped at $m$, bounds the product's count from below. Suppose three factors have fewer than $m$ tags only at frequencies at most $1/3$. Then a splitting of frequency $1$ that avoids $m$ tags must take $1/3$ from each. One tag per factor there gives three on the product when $m\ge3$.
+
+\topic{How the size bound meets the prime sum}
+A \emph{sensor} rewards degree in $z$ over a short frequency interval. Add the reward to $H$ of a sector and divide by the number of copies of $T$. The supremum of limiting scores as the number of copies grows is the \emph{pressure}.
+
+Let $D$ be the largest degree in $z$ available to the sectors (from the exponents of $(z-Y)^a$) and $k$ the degree actually used by nearly maximizing sectors, both per copy of $T$. We need the fraction $k/D$. Let $h$ bound $\log\max(1,|z|)$. The tag pressure theorem transfers Dwork's estimate to sectors: each certified tag at $p$ makes $\mathcal P_p$ of a sector smaller than $H$ by $w(p)$ for each factor of $z$, that is, by $k\,w(p)$ on a sector of degree $k$ in $z$. Write $\Gamma$ for the sum of $w(p)$ over all certified tags and primes. Then the left side of \eqref{eq:product} is at least $k\Gamma$ per copy. On the right side, $\log\|A\|_2$ is at most $kh$ per copy from the values $|z|^k\le e^{kh}$, plus $k\log(eD/k)$ from the binomial coefficients, by $\binom aj\le(ea/j)^j$; the number of entries adds only a negligible term. Hence, for one sensor with $k,D>0$,
+\begin{equation}\label{eq:act}
+ k\Gamma\le kh+k\log(eD/k),
+ \qquad k/D\le e\exp(h-\Gamma).
+\end{equation}
+\refnote{OpenAI's manuscript \cite{OAI}: §2.6, §5.3 (a local test for multiplicity), §7 (pressure and masks), Definition 9.1 and Theorem 9.2 (certificate rules; tag pressure inequality) and Theorem 11.2 (activation inequality).}
+
+\pagehead{10 \quad U \enspace / \enspace Interpolation}{From bounds on powers to a bound on the output}\label{guide:10}
+\setlength{\parskip}{1.5pt}
+U first gives each low signal $x$ sensors over its band $S_x$, within the allowance $B$ (page~\ref{guide:6}); these supply its tags under rule 2. For an initial sensor at frequency $s$ near $1/X$, use the primes $p$ with $ps\in I$ from page~\ref{guide:4}. Raising a function to its $p$th power multiplies its frequency by $p$, and $x^p\equiv x\bmod p$. Divide all momenta by $s$, so that the sensor's target is at frequency $1$, and take the dilation $\lambda=ps$ in the tag test. A momentum of frequency $s'$ becomes $s'/s$ and is dilated to $ps'$, which is where Fermat's congruence places the tags of a low signal under rule 2. Each such prime gives $m$ tags, so $\Gamma\ge m(\log q+b/m)=m\log q+b$. The bound on the log size of an output $z$ is $h\le m\log q+C\sqrt{\log m}$ for fixed $C$. Since $b$ grows as a positive power of $m$, eventually $\Gamma-h\ge b/2$. By \eqref{eq:act}, $k/D\le e^{1-b/2}$.
+
+Thus a nearly maximizing sector uses a vanishing fraction of the available degree in $z$. The version of \eqref{eq:act} for many sensors bounds their total increase in pressure. We must turn that bound into one for the basis vector indexed by $z$.
+
+\topic{Where the prime number theorem enters}
+Only the first group of sensors uses the excess from P. For later sensors we can choose the frequency $s$ as close to zero as necessary, after fixing $m$ and the earlier intervals. Then $ps\in I$ selects large primes. By the prime number theorem their weights sum to $\log q$ in the limit. We choose $s$ small enough that even after multiplication by $m$ the error is at most one.
+
+Where does the new surplus come from? A disjoint set of primes has $ps$ in earlier sensor intervals. By the same $p$th-power rule, with $z^p=z$ over $\F_p$, an earlier estimate at $ps$ therefore supplies an extra tag at $s$. By the prime number theorem each earlier sensor interval contributes a fixed amount to $\Gamma$ in this way, and there are about $\log m$ of them, so the surplus is of order $\log m$. This beats $C\sqrt{\log m}+1$. The later stages repeat the step, each drawing its surplus from the one before.
+
+\topic{Why introduce another integer?}
+The sensors so far cover only selected frequencies. To reach all positive frequencies, first treat a variable independent of $z$. Give every original row a new coordinate $u$ ranging independently over a finite interval of integers. Choose an auxiliary prime $\ell$ larger than the interval length, so reduction modulo $\ell$ distinguishes its values. Arrange the last sensor intervals so that for every frequency $s>0$ some integer power of $\ell$ carries $s$ into one of them. Over $\F_\ell$ the identity $u^\ell=u$ extends the estimates to every positive frequency, so the basis vector for $u\bmod\ell$, which identifies $u$ in its interval, can be recorded at negligible cost. So the sensors over $\F_\ell$ already carry the full value of recording $u$. Reduction modulo $\ell$ cannot increase the pressure, so the system over $\Q$ carries at least that value too. This uses that $u$ is independent of everything else: the value of recording it is known exactly. For the output $z$ no such value is known, which is why $z$ is reached through $u+az$ below.
+
+\topic{Two uses of Vandermonde interpolation}
+\textbf{First, recover powers of $z$.} Replace $u$ by $u+az$ for several integers $a$. The coefficient of $a^2$ in $(u+az)^2$ is $z^2$. For example,
+\begin{equation}
+ \tfrac12(u+z)^2-(u+2z)^2+\tfrac12(u+3z)^2=z^2 .
+\end{equation}
+Use the same $a$ in every repetition of the table. For two independent labels, write $z_1,z_2$ for the outputs and $u_1,u_2$ for the extra integers. The coefficient of $a^5$ in $(u_1+az_1)^2(u_2+az_2)^3$ is $z_1^2z_2^3$. In general one interpolation extracts a whole product of powers. The proof uses $m^3$ independent row labels. Since $a$ takes $e^{O(m)}$ values on a bounded set, recording it once costs $O(m)$, or $O(m^{-2})$ per label. The comparison charges for $u+az$ on one side and credits the recovered $u$ alongside $z$ on the other. Only the cost of slightly enlarging the interval for the shift $az$ remains.
+
+\textbf{Second, recover the basis vector.} If $z$ can take values $0,1,3$, the polynomial $z(z-1)/6$ gives the coordinate indexed by $3$. It is one at $3$ and zero at $0,1$. The inverse Vandermonde matrix for $0,1,3$ gives all three coordinates from $1,z,z^2$. Work over $\Q$ first, since division by $6$ would fail modulo $3$.
+\key{\textbf{Conclusion U.} Only after recovering the exact outputs are the entries reduced modulo $q$. Each band $S_x$ is chosen so that some integer power of $q$ takes every positive frequency into it. So, as with $u$ and $\ell$, the identity $x^q=x$ in $\F_q$ recovers each low signal $x\bmod q$ at its destination within the allowance $B$, up to bounded cost per output. At the scales from P the gain per output is therefore bounded independently of the scale.}
+\refnote{OpenAI's manuscript \cite{OAI}: §12 (from prime excess to exact copies: low sensors, high sensors with §12.2.2 on using the prime excess, and §12.3 on extraction) and Theorem 6.3 (finite reads). The conclusion is Theorem 5.5.}
+
+\pagehead{11 \quad L \enspace / \enspace The lower bound}{How the extra digits increase the gain}\label{guide:11}
+\setlength{\parskip}{2.5pt}
+L needs $m$ tags without losing the digits that increase $J$. A product of $m$ factors can supply $m$ tags. Yet for a digit $d$ in base $q$, the product $d^m$ still represents $d$ modulo $q$, since $q$ is prime and $m$ is a power of $q$.
+
+\topic{Which digits should contribute to the gain?}
+Recall the upper bound $m\log q+C\sqrt{\log m}$ on the logarithmic size of each output. For a suitable fixed $C$ it allows $m$ base-$q$ digits plus $A=\lfloor\sqrt{\log m}\rfloor$ more. Let the lower block $Y_0$ and the extra block $Y_1$ vary independently over all possible values. Define the integer output
+\begin{equation}\label{eq:split}
+ y=Y_0+q^mY_1,\qquad 0\le Y_0<q^m,\qquad 0\le Y_1<q^A .
+\end{equation}
+In base $3$ with $m=3$, the numeral $2010$ has lower block $010$ and upper block $2$. Thus $Y_0=3$, $Y_1=2$ and $y=3+27\cdot2=57$.
+
+\topic{How to avoid paying for the same digits twice}
+Recording $y$ at $(1,0)$ in $T$ would make $y$ available for free at $(1/100,0)$ on the segment from the origin. Instead $T$ records $y$ on a long flat triangle with the origin at its obtuse vertex, lying to one side of the output point $(1/100,0)$. This gives $y$ its $m$ tags at every momentum except those in a narrow wedge of directions. For that wedge choose a cutoff $N$, well beyond $m+A$ so that $y$ is tiny compared with $q^N$ and the carry below takes few values, and auxiliary integers $z_j$ for $m\le j<N$. Split $y-\sum_j z_j$ modulo $q^N$ into three \emph{shares} $U_1,U_2,U_3$ on three segments from the origin, together with an integer carry $C_0$ at $(1,0)$, satisfying
+\begin{equation}
+ y-\sum_{j=m}^{N-1}z_j=U_1+U_2+U_3+q^N C_0 .
+\end{equation}
+\textbf{Where the tags come from.} Take a momentum of frequency $1$. Outside the wedge, rule 1 on page~\ref{guide:9} gives $m$ tags to $y$ directly, from the triangle. Inside the wedge, rule 1 gives $m$ tags to all three shares and to $C_0$, and the products defining the $z_j$ supply $m$ tags each. The identity then gives $m$ tags to $y$.
+
+\textbf{Reading a digit.} To see the arithmetic, suppose $z_j=q^jd_j^m$ for digits $d_j$. Write $S=U_1+U_2+U_3$. Then $S\bmod q^m=Y_0$. With the output $y$ available, $(y-S)/q^m\bmod q$ gives $d_m^m\equiv d_m$. The next digit is $(y-S-z_m)/q^{m+1}\bmod q$.
+
+\eg Continue with $y=57$, $q=m=3$ and $N=5$. Take shares $1,1,1$, so $S=3$. Then $(57-3)/27=2$ gives $d_3=2$ and $z_3=27\cdot2^3=216$. Next $(57-3-216)/81=-2\equiv1\bmod3$ gives $d_4=1$. Thus $z_4=81$ and the carry is $(57-216-81-3)/243=-1$.
+
+In the proof the products defining $z_j$ include correction terms. The auxiliary residues, the low signals $x\bmod q$ in $T^+$, let us subtract these corrections. For $j$ near $N$ the proof orders the factors of $z_j$ by the directions of their momentum vectors in the plane to keep the final carry $C_0$ small.
+
+\textbf{Why the digits increase $J$.} Repeating a digit already recorded at the same point adds nothing (page~\ref{guide:6}). The factors of $z_j$ are copies of one vector of digits, and two identical copies would add nothing. So in one copy the coordinates are reordered by a permutation, which is itself a label. $T$ records the permutation only at points on or below the horizontal axis. The \emph{mirror bound} shows that recording the reordered vector at a chosen point above the axis increases $J$ by at least a positive constant times the number of permuted coordinates times $\log q$.
+
+\key{Recording the three shares costs $H$ in proportion to the $N$ places. Reading $y$ against the shares recovers, in $J$, the $m$ digits of $Y_0$ and one digit at each of the remaining $N-m$ places, from $m$ to $N-1$. These reads repay the cost of the shares up to errors smaller than the contribution of $Y_1$. The extra block therefore gives a net gain growing with $A$. At sufficiently large scales from P this contradicts U.}
+\refnote{OpenAI's manuscript \cite{OAI}: §2.7 (the lower bound from the extra digits), Theorem 13.2 (digit theorem), §14 and Proposition 14.3 (combining the digits; assembly estimate), Theorem 16.1 (mirror bound), Theorem 17.1 (filtered powers) and Theorem 20.1 (construction of a high digit). The conclusion is Theorem 5.6. The numerical example illustrates the arithmetic only.}
+
+\pagehead{A1 \quad P \enspace / \enspace Find the excess}{Appendix: What changes for a Dedekind zeta function?}\label{guide:A1}
+\setlength{\parskip}{5.5pt}
+\key{In a number field, rational primes factor in different ways. In $\Q(i)$, a prime $p\equiv1\bmod4$ splits into two prime ideals and a prime $p\equiv3\bmod4$ stays prime (it is \emph{inert}). In the count of all primes, an excess of one kind can cancel a shortage of the other. The proof therefore counts one class at a time, uses a congruence adapted to that kind, and writes digits in a base adapted to the field.}
+
+{\small\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Step} & \textbf{What changes}\\
+\midrule
+P & Count only the primes in one Frobenius class, using Hecke $L$-functions. If a real zero dominates, it forces a class other than the completely split one.\\
+U & Replace $x^p\equiv x\bmod p$ by $h(x)^p\equiv x\bmod v$. Here $h$ is an automorphism of the normal closure, and $v$ runs over the prime ideals above $p$ whose Frobenius is $h^{-1}$ (page~\ref{guide:A2}). The main term per tag becomes $(\log q)/d$, where $d$ is the degree of the normal closure.\\
+L & Take as digit base a prime that splits completely. Use units so that each digit costs $(\log q)/d$ in log size, also smaller by the factor $d$.\\
+\midrule
+\textbf{Same structure} & Tensor encoding, measurements over the field and its residue field, the product inequality, tags, Dwork's series, the mirror bound and successive recovery of digits.\\
+\bottomrule
+\end{tabularx}\par}
+
+\topic{Why the count of all primes can miss a zero}
+In a number field $k$, the norm $N\mathfrak p$ of a nonzero prime ideal is the number of residues modulo it. These norms occur in the Euler product
+\begin{equation}
+ \zeta_k(s)=\prod_{\mathfrak p\ne0\ \mathrm{prime}}
+       (1-(N\mathfrak p)^{-s})^{-1}\qquad(\Re s>1).
+\end{equation}
+\eg In $\Z[i]$, $5=(2+i)(2-i)$ splits into two primes of norm $5$. But $3$ stays prime since $-1$ has no square root modulo $3$. There are nine residues $a+bi$ modulo $3$. The two Euler factors are therefore $(1-5^{-s})^{-2}$ and $(1-3^{-2s})^{-1}$.
+
+Give an odd prime $p$ the sign $\chi(p)=+1$ for $p\equiv1\bmod4$ and $-1$ for $p\equiv3\bmod4$. Set $\chi(2)=0$. Comparing Euler factors gives $\zeta_{\Q(i)}(s)=\zeta(s)L(s,\chi)$, where $L(s,\chi)=\prod_p(1-\chi(p)p^{-s})^{-1}$. A zero of the second factor alone is invisible to the count of all rational primes. Indeed, adding the split and inert indicators $(1+\chi(p))/2$ and $(1-\chi(p))/2$ erases the sign.
+
+\topic{Which class sees a positive excess?}
+Pass to the normal closure $K$ of $k$ over $\Q$. Every zero of $\zeta_k$ in the open strip remains a zero of $\zeta_K$. This is classical (Aramata and Brauer \cite{Aramata,Brauer}); OpenAI's ERH manuscript \cite{OAI} deduces it from Heilbronn's \cite{Heilbronn} character argument. To each unramified prime $p$ belongs a \emph{Frobenius class} $C_p$, a conjugacy class in the Galois group of $K$ over $\Q$ (page~\ref{guide:A2}). This class determines how $p$ factors in $K$. In $\Q(i)$ the two classes distinguish split and inert primes. A prime splits completely exactly when its Frobenius is the identity. The proof applies the explicit formula to each class via characters of cyclic subgroups and their Hecke \cite{hecke} $L$-functions.
+
+As on page~\ref{guide:4}, a zero with real part above $1/2$ beats the square-root scale. For a dominant nonreal pair of zeros, vary the scale to get a positive oscillation for completely split primes. A real zero $\beta$ contributes a negative term to the count of completely split primes: that count comes from $-\zeta_K'/\zeta_K$, up to higher prime powers, and in the explicit formula a zero $\rho$ contributes $-X^\rho/\rho$, which is negative when $\rho=\beta$ is real. The class counts sum to the count of unramified rational primes. Here $\beta$ contributes nothing, since $\zeta$ has no zero in $(0,1)$. So the contributions of $\beta$ to the class counts add up to $0$, and some other class receives a positive contribution.
+\refnote{OpenAI's manuscript \cite{OAI}: §3 (a persistent excess of primes), especially §3.2 (cyclic restriction and the explicit formula) and Proposition 3.4.}
+
+\pagehead{A2 \quad U \enspace / \enspace Use the excess}{How to make Fermat's congruence work again}\label{guide:A2}
+\setlength{\parskip}{5.5pt}
+For ordinary integers $x$ we used $x^p\equiv x\bmod p$. In a residue field with $p^f$ elements, $f>1$, the map $x\mapsto x^p$ is a nontrivial automorphism. The proof applies an automorphism of the number field that reverses this change on residues.
+
+\eg Work modulo $3$ in $\Z[i]$. Cubing sends $i$ to $-i$ and fixes the ordinary integer residues. Thus cubing acts by complex conjugation. For $x=1+i$,
+\begin{equation}
+   (1+i)^3\equiv1-i,\qquad (1-i)^3\equiv1+i\pmod3 .
+\end{equation}
+Conjugating before raising to the $p$th power works for every inert prime $p$ in $\Q(i)$. At either prime ideal above a split prime the residue field has $p$ elements, so the original congruence works.
+
+\topic{One correction for a whole class}
+Let $K$ be the normal closure of page~\ref{guide:A1} and $\OO_K$ its ring of integers. Omit the finitely many ramified primes. For a prime ideal $v$ of $\OO_K$ above a rational prime $p$, the \emph{arithmetic Frobenius} $\sigma_v$ is the automorphism satisfying $\sigma_v(x)\equiv x^p\bmod v$ for every $x\in\OO_K$. The automorphisms obtained by varying $v$ above $p$ form a conjugacy class $C_p$.
+
+Choose a class $C$ giving the prime excess. Fix one member of $C$ and denote its inverse by $h$. At every $v$ with $\sigma_v=h^{-1}$,
+\begin{equation}
+     h(x)^p\equiv\sigma_v(h(x))=x\pmod v .
+\end{equation}
+At a prime in another class, $\sigma_v$ cannot equal $h^{-1}$, so the same correction cannot work for every $x$. Since $h(x)^p\equiv x\bmod v$ turns an estimate on $x$ into a tag on $h(x)$, the multiplicity test applies $h$ to the low signals and requires $m$ tags on $h(y)$ for each output $y$. Dwork's series still supplies $w(p)=(p-1)\log p/p^2$ per tag before weighting the prime ideals.
+
+\topic{How much of a prime can we count?}
+Write $d=[K:\Q]$. In the product inequality, the weight of $v$ above $p$ is the local degree $[K_v:\Q_p]$ divided by $d$, where $K_v$ is the completion at $v$. Equivalently this is the fraction of the $d$ residue maps $\OO_K\to\overline{\F}_p$ with kernel $v$.
+
+Composing a residue map with a field automorphism conjugates its Frobenius. Each element of $C_p$ therefore occurs equally often. If $C_p=C$, the fraction giving $h^{-1}$ is $1/|C|$. Chebotarev's theorem \cite{Chebotarev} gives density $|C|/d$ for the primes in $C$. Multiplying the two fractions gives $1/d$.
+
+\eg Suppose the Galois group consists of the six permutations of three letters. Three are transpositions. For that class we count one third of the weight at half the primes, hence one sixth on average.
+
+\textbf{Interpolation.} The independent labels $u$ on page~\ref{guide:10} now range over a finite set of algebraic integers. Choose an auxiliary prime $\ell$ that splits completely, so that the residue field at a prime ideal above $\ell$ is $\F_\ell$ and $u^\ell=u$ holds there, and that is larger than the absolute norms of their nonzero differences. No such difference vanishes modulo a prime ideal above $\ell$, so reduction keeps these labels distinct. Interpolation recovers $h(y)$ and applying $h^{-1}$ recovers $y$.
+
+\key{In a union of intervals $I$ of logarithmic length $\log q$, the main term of $\sum_{p\in I,\,C_p=C}w(p)/|C|$ is $(\log q)/d$. As on page~\ref{guide:4}, P supplies intervals with excess at least $b/m$ for all the required dilations.}
+\refnote{OpenAI's manuscript \cite{OAI}: §3.1 (the paragraph \emph{The weight of a Frobenius class}), Lemma 3.3 (prime excess) and §12.2.2 (using the prime excess).}
+
+\pagehead{A3 \quad L \enspace / \enspace Keep the digits}{Why counting fewer primes still suffices}\label{guide:A3}
+For a field $K$ of degree $d$, the weighted sum over the selected class has main term $(\log q)/d$ per tag, down from $\log q$ on page~\ref{guide:4}. To match it, we need a way to store a digit with $q$ possible values while increasing the logarithmic size of the modulus by only $(\log q)/d$ on average. The size bound must work at every embedding of $K$ into $\C$.
+
+\topic{A base with five digits}
+\eg In $\Q(i)$, where $d=2$, take $2+i$ as a base. Modulo $2+i$ we have $i\equiv-2$, leaving five possible residues $0,1,2,3,4$. Two digits give $25$ residues, since $(2+i)^2=3+4i$ has norm $25$. The complex absolute value of this two-digit modulus is just $5$. In general,
+\begin{equation}
+ \#\bigl(\Z[i]/(2+i)^j\bigr)=5^j,\qquad
+ \log|(2+i)^j|=\tfrac j2\log5 .
+\end{equation}
+To read the digits of $7+3i=1+3(2+i)$, first reduce modulo $2+i$ to obtain $1$. Subtract $1$, divide by $2+i$, and the next digit is $3$.
+
+\topic{How to choose the modulus in a general field}
+Choose a large rational prime $q$ splitting completely in $K$, with a prime ideal $\mathfrak q$ above it that is principal, so that its powers have generators. The proof obtains such primes by applying Chebotarev to the normal closure of the Hilbert class field of $K$ \cite[Ch.~VI]{Neukirch}. Complete splitting ensures that the map from ordinary integers to $\OO_K/\mathfrak q^j$ has kernel $q^j\Z$. Since both quotient rings have $q^j$ elements, we obtain an isomorphism
+\begin{equation}\label{eq:ring}
+   \Z/q^j\Z\simeq\OO_K/\mathfrak q^j .
+\end{equation}
+A generator of $\mathfrak q^j$ has absolute norm $q^j$, the product of its absolute values over all $d$ embeddings. One of those values could be very large. If the generator of $\mathfrak q$ is too large at one embedding, taking its $j$th power magnifies the discrepancy exponentially. Dirichlet's unit theorem \cite[Ch.~I, \S7]{Neukirch} lets us multiply each power separately by a unit to obtain a generator $\beta_j$ of size comparable to $q^{j/d}$ at every embedding.
+
+To find a small representative of $x$ modulo $\mathfrak q^j$, round the coordinates of $x/\beta_j$ in an integral basis to obtain an algebraic integer $a$. The remainder $x-a\beta_j$ is in the same class as $x$ and has size $O_K(q^{j/d})$ at every embedding.
+
+\topic{Comparing the two bounds}
+Choose small representatives $Y_0,Y_1$ for blocks of $m$ and $A=\lfloor\sqrt{\log m}\rfloor$ digits. The output $y=Y_0+\beta_m Y_1$ replaces \eqref{eq:split}. At every embedding $\sigma$ we compare the tag weight from page~\ref{guide:A2} with the size of $y$.
+\begin{equation}
+ \text{total tag weight}\ \ge\ \frac{m\log q}{d}+b,\qquad
+ \log\max(1,|\sigma(y)|)\ \le\ \frac{(m+A)\log q}{d}+O_K(1).
+\end{equation}
+\key{The terms $m(\log q)/d$ cancel. The excess $b$ grows faster than $A$, so U bounds the gain as before. By \eqref{eq:ring} with $j=1$, $J$ still uses a field with $q$ elements. Each digit still has $q$ choices and satisfies $x^m=x$ in that field. The lower bound on page~\ref{guide:11} still grows with $A$, giving the contradiction.}
+\refnote{OpenAI's manuscript \cite{OAI}: §3.6 (representatives of bounded height), §13.1 (the two roles of a digit) and §14 (combining the digits).}
+
+\pagehead{Refs \quad References}{References}\label{guide:refs}
+\setlength{\parskip}{2pt}
+{\small\renewcommand{\section}[2]{}
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{OAI} OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta functions}, manuscript, 11 December 2026, \url{https://github.com/openai/math}, with a Lean formalization in the same repository.
+\bibitem{OAIadelic} OpenAI, \emph{Adelic comparison for tensors and Hodge filtrations}, companion manuscript, 11 December 2026, \url{https://github.com/openai/math}.
+\bibitem{OAIeuclid} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, companion manuscript, 24 November 2026, \url{https://github.com/openai/math}.
+\bibitem{alpoge} L.~Alp\"oge, announcement of a Lean proof of RH and Dirichlet GRH, 20 November 2026, \url{https://alpo.ge/remark.pdf}.
+\bibitem{short} L.~Sernau et al., shortened Lean proof of RH and Dirichlet GRH, November 2026, \url{https://github.com/lsernau/grh-lean}.
+\bibitem{outline} M.~O.~Rubinstein, \emph{An outline of the shortened proof of the Riemann Hypothesis}, version~1.5.15, 11 December 2026, \url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf}.
+\bibitem{Aramata} H.~Aramata, \"Uber die Teilbarkeit der Dedekindschen Zetafunktionen, Proc.\ Imp.\ Acad.\ Tokyo 9 (1933), 31--34.
+\bibitem{ArtinHasse} E.~Artin and H.~Hasse, Die beiden Erg\"anzungss\"atze zum Reziprozit\"atsgesetz der $\ell^n$-ten Potenzreste im K\"orper der $\ell^n$-ten Einheitswurzeln, Abh.\ Math.\ Sem.\ Univ.\ Hamburg 6 (1928), 146--162.
+\bibitem{Brauer} R.~Brauer, On the zeta-functions of algebraic number fields, Amer.\ J.\ Math.\ 69 (1947), 243--250.
+\bibitem{Davenport} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by H.~L.~Montgomery, Graduate Texts in Mathematics~74, Springer, 2000.
+\bibitem{deuring} M.~Deuring, Die Typen der Multiplikatorenringe elliptischer Funktionenk\"orper, Abh.\ Math.\ Sem.\ Hansischen Univ.\ 14 (1941), 197--272.
+\bibitem{Dwork} B.~Dwork, On the rationality of the zeta function of an algebraic variety, Amer.\ J.\ Math.\ 82 (1960), 631--648.
+\bibitem{HadamardDet} J.~Hadamard, R\'esolution d'une question relative aux d\'eterminants, Bull.\ Sci.\ Math.\ (2) 17 (1893), 240--246.
+\bibitem{Hadamard} J.~Hadamard, Sur la distribution des z\'eros de la fonction $\zeta(s)$ et ses cons\'equences arithm\'etiques, Bull.\ Soc.\ Math.\ France 24 (1896), 199--220.
+\bibitem{hecke} E.~Hecke, Eine neue Art von Zetafunktionen und ihre Beziehungen zur Verteilung der Primzahlen, I, II, Math.\ Z.\ 1 (1918), 357--376; 6 (1920), 11--51.
+\bibitem{Heilbronn} H.~Heilbronn, On real zeros of Dedekind $\zeta$-functions, Canad.\ J.\ Math.\ 25 (1973), 870--873.
+\bibitem{Hoeffding} W.~Hoeffding, Probability inequalities for sums of bounded random variables, J.\ Amer.\ Statist.\ Assoc.\ 58 (1963), 13--30.
+\bibitem{Koblitz} N.~Koblitz, \emph{$p$-adic Numbers, $p$-adic Analysis, and Zeta-Functions}, 2nd ed., Graduate Texts in Mathematics~58, Springer, 1984.
+\bibitem{landau} E.~Landau, \"Uber einen Satz von Tschebyschef, Math.\ Ann.\ 61 (1905), 527--550.
+\bibitem{vonMangoldt} H.~von Mangoldt, Zu Riemanns Abhandlung ``Ueber die Anzahl der Primzahlen unter einer gegebenen Gr\"osse'', J.\ Reine Angew.\ Math.\ 114 (1895), 255--305.
+\bibitem{Mertens} F.~Mertens, Ein Beitrag zur analytischen Zahlentheorie, J.\ Reine Angew.\ Math.\ 78 (1874), 46--62.
+\bibitem{Neukirch} J.~Neukirch, \emph{Algebraic Number Theory}, Grundlehren der mathematischen Wissenschaften~322, Springer, 1999.
+\bibitem{Riemann} B.~Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Gr\"osse, Monatsber.\ K\"onigl.\ Preuss.\ Akad.\ Wiss.\ Berlin (1859), 671--680.
+\bibitem{Strassen} V.~Strassen, The asymptotic spectrum of tensors, J.\ Reine Angew.\ Math.\ 384 (1988), 102--152.
+\bibitem{Strassen91} V.~Strassen, Degeneration and complexity of bilinear maps: some asymptotic spectra, J.\ Reine Angew.\ Math.\ 413 (1991), 127--180.
+\bibitem{Chebyshev} P.~L.~Tchebichef, M\'emoire sur les nombres premiers, J.\ Math.\ Pures Appl.\ 17 (1852), 366--390.
+\bibitem{Chebotarev} N.~Tschebotareff, Die Bestimmung der Dichtigkeit einer Menge von Primzahlen, welche zu einer gegebenen Substitutionsklasse geh\"oren, Math.\ Ann.\ 95 (1926), 191--228.
+\bibitem{dlVP} C.-J.~de la Vall\'ee Poussin, Recherches analytiques sur la th\'eorie des nombres premiers, Ann.\ Soc.\ Sci.\ Bruxelles 20 (1896), 183--256.
+\end{thebibliography}}
+
+\end{document}
+
